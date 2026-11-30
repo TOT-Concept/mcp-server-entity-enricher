@@ -8,9 +8,21 @@ Choose extraction, knowledge enrichment or a two-pass combination, and preserve 
 
 `upload_attachment` takes a filename and base64 bytes without a `data:` prefix. It returns `id` and `requires_capability`; pass IDs through `attachment_ids`. The server detects content and applies the administrator's MIME policy: extract to text or send model-readable binary. Formats include PDF, PNG/JPEG, MP3/WAV/M4A/OGG/FLAC, DOCX/ODT/RTF/DOC, XLSX, PPTX, EPUB, HTML, CSV, TXT and Markdown. Actual acceptance depends on policy and file validation.
 
+A PDF's upload also returns its `page_count`. The organization's plan limits the PDF pages of one run, all its PDFs added up: one limit for schema authoring (`create_schema_from_documents`, `create_schema_from_sample`, `generate_sample`), one for enrichment. A run over the limit is refused with `pdf_page_limit_exceeded` (it carries `limit` and `requested`) and the document is never truncated; a PDF whose pages cannot be counted (it needs a password, or is damaged) is refused with `pdf_page_count_unavailable` on a limited plan. The limit holds on your own model too: attach fewer or shorter PDFs, or tell the user their plan's limit.
+
 Leave model selection on `auto` unless an explicit model is needed: it intersects task and attachment requirements. A listed capability is nominal, not proof that the provider accepts every combined media/tool/output mode or has quota available. Uploading a file does not run a model; consuming it in a generation/enrichment can incur charges.
 
 Keep attachments required by saved schemas, future enrichments or regeneration. `delete_attachment` removes the stored source permanently. Existing records do not disappear, but the source is no longer reusable. Cleanup is a deliberate retention decision, not a mandatory step after each run.
+
+## A schema from documents
+
+`create_schema_from_documents` reads the uploaded documents straight into a schema: there is no sample to generate or review first. The documents are read for the business they describe — which entities they are about, which fact belongs to which entity, how the entities are linked — and the schema follows that model, never the layout of a page. A fact that holds for a thing in one record only (the address or the occupation a person declares that day) is placed on an association entity that links the record to the thing, so the thing stays one entity whatever roles it plays; `pause.entities` marks associations. Say in `instructions` what the schema should cover and, with several files, whether they are several records of one kind or parts of one record.
+
+The job pauses once on the entities it read (`pause.entities`, `pause.questions`). Show them to the user: an entity corrected here costs one call, while in the finished schema it means moving properties by hand. Answer with `answer_job_question` — answers keyed by question id, plus `remark` (`{text}`) to ask for a change and have the entities proposed again; no answers accepts them as shown. On the platform (`use_platform_models=true`) the run does not pause and takes the entities as proposed.
+
+In the result, each property carries `provenance` (where the documents state it), and `coverage` lists what the documents hold and the schema does not: `left_out` (layout, boilerplate) and `unplaced` (business facts no entity could hold). Relay `unplaced` to the user. Semantic IDs, when requested, go on the root and on shared entities only, decided per type: a type shared at one property carries one wherever it is used. A property that leads back to its own type is always shared; when it may hold facts of one record only, `suggestions` says to give it a separate type.
+
+The same reading applies to the user's own records: `create_schema_from_sample` builds a business model from `entity_samples` by default, and mirrors their structure with `keep_structure=true`.
 
 ## Sample modes
 

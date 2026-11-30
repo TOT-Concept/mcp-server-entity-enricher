@@ -50,6 +50,8 @@ Nullable scalar properties serialize as a type array including `null`; nullable 
 | `semantic_id`, `semantic_source_keys`, `semantic_concept_type`, `semantic_embedding_model`, `judge_floor` | Semantic identity and resolution configuration. |
 | `database_key`, `db_type`, `db_type_length`, `index`, `unique_group` | Relational identity, SQL typing and indexing. |
 | `shared`, `ordered` | Relationship ownership and array order semantics. |
+| `max_depth` | On a relationship whose target type leads back to the type holding it (a recursive type): how many of that type one branch of an enrichment output may nest, 2–10, default 3. The schema keeps the recursion; the limit applies to what is asked of the model. |
+| `provenance` | Where the sources a schema was generated from state the fact. Written by generation, informative only. |
 
 Not every flag is freely mutable through the property tool; its `flags` description lists accepted updates. Identity-source changes can require a full schema edit. Server validation may reject or normalize illegal combinations; inspect `applied_repairs`, and `ignored_keywords` on full-document writes. A missing `preserve` field must not be invented. If a field is supposed to be researched, reconsider whether `preserve` belongs on it.
 

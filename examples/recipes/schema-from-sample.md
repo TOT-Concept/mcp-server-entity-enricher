@@ -8,6 +8,15 @@ Design a reusable schema from reviewed examples, including identity, relationshi
 
 If you already have representative JSON instances, pass them to `create_schema_from_sample` as `entity_samples`; a flat table (a spreadsheet or .csv file) goes as text in `samples_csv` instead — see below. If you already have a schema, use `save_schema`; a sample instance and a schema document are different inputs. Otherwise use `generate_sample` to design examples from a request or uploaded sources. Schema authoring requires the editor role. Generation and analysis incur model costs; mechanical edits do not call a model.
 
+## Choose the structure
+
+`keep_structure` decides what the schema is organised around. Omitted, it is false for records you pass in and true with `sample_record_id`.
+
+- **Business model** (`keep_structure=false`): the records are read for what they mean — entities, the facts of each, their links — and the schema follows that model, whatever the layout of the records. The job pauses once on the entities it read; show them to the user and answer with `answer_job_question` (see `enricher://docs/documents`). Use it for an export, a spreadsheet, or any data whose shape is an accident of where it came from.
+- **Kept structure** (`keep_structure=true`): the schema mirrors the samples field for field. Use it when another system expects exactly this shape, and for samples `generate_sample` produced, which already carry a settled shape. Everything below about consistent field names across samples applies to this choice.
+
+Ask the user when you cannot tell which one they need.
+
 ## Generate representative samples
 
 Write the entity type, required information, scope and size/depth budget in `generate_sample.request`. Pass the number of instances separately in `sample_count` (1–20). Each sample is one instance of the same type, not a wrapper around several instances. Three varied samples are a useful starting point for schema generation: repeated related objects under different parents can expose fields that belong to the relationship. This is a recommendation, not a requirement or proof that all relationships are correctly modeled.
