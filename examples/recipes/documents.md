@@ -18,9 +18,28 @@ Keep attachments required by saved schemas, future enrichments or regeneration. 
 
 `create_schema_from_documents` reads the uploaded documents straight into a schema: there is no sample to generate or review first. The documents are read for the business they describe — which entities they are about, which fact belongs to which entity, how the entities are linked — and the schema follows that model, never the layout of a page. A fact that holds for a thing in one record only (the address or the occupation a person declares that day) is placed on an association entity that links the record to the thing, so the thing stays one entity whatever roles it plays; `pause.entities` marks associations. Say in `instructions` what the schema should cover and, with several files, whether they are several records of one kind or parts of one record.
 
-The job pauses once on the entities it read (`pause.entities`, `pause.questions`). Show them to the user: an entity corrected here costs one call, while in the finished schema it means moving properties by hand. Answer with `answer_job_question` — answers keyed by question id, plus `remark` (`{text}`) to ask for a change and have the entities proposed again; no answers accepts them as shown. On the platform (`use_platform_models=true`) the run does not pause and takes the entities as proposed.
+The job pauses once on the model it read, after the entities and their links and before any attribute is read. Show it to the user: an entity corrected or left out here costs two calls at most, while in the finished schema it means moving or deleting properties by hand. The pause carries:
 
-In the result, each property carries `provenance` (where the documents state it), and `coverage` lists what the documents hold and the schema does not: `left_out` (layout, boilerplate) and `unplaced` (business facts no entity could hold). Relay `unplaced` to the user. Semantic IDs, when requested, go on the root and on shared entities only, decided per type: a type shared at one property carries one wherever it is used. A property that leads back to its own type is always shared; when it may hold facts of one record only, `suggestions` says to give it a separate type.
+- `pause.sources`: the documents read, under the ids the entities cite (`D1`, `D2`…; `records` for pasted records).
+- `pause.entities`: each entity with its definition, `root`, `association`, `sources` (the documents it was read in — an entity read in one document of several is worth pointing out) and `linked` (a record reaches it from the root).
+- `pause.relationships`: the links, as `{source, name, target, many}`.
+- `pause.root_candidates`: the other entities one record could be about, most plausible first.
+- `pause.questions`: the choices that would change the entities, each default already applied.
+
+Answer with `answer_job_question(job_id, answers={...})`:
+
+| Answer | Effect |
+|---|---|
+| `"exclude": {"option_ids": ["<entity>", …]}` | Those entities stay out of the schema. The schema keeps what a record reaches from the root through the entities that are not excluded: what only an excluded entity reached goes with it, and so does an association left with none of the entities it linked. |
+| `"root": {"option_ids": ["<entity>"]}` | Another entity of `pause.root_candidates` becomes the root. The model is read and proposed again: associations are defined from the record, so the entities may change. |
+| `"remark": {"text": "…"}` | A change in the user's own words; the model is proposed again. |
+| `"<question id>": {"option_ids": […]}` | An answer other than the default has the model proposed again. |
+
+No answers accepts the model as shown. An entity with `linked: false` is left out whatever the answer: the documents link it to nothing the root reaches, and the run does not invent a link — name the link in a `remark` to have it read. `pause.excluded` lists what an earlier answer of the same run excluded; it stays excluded on a new proposal unless `exclude` is sent again. On the platform (`use_platform_models=true`) the run does not pause: it keeps every linked entity.
+
+On your own model, the requests that follow the pause still list every entity in their catalog, the ones left out included. Answer them as asked: place each fact on the entity it describes, an entity you excluded like any other. The platform drops the facts placed on an entity left out, which is what keeps them off the entities kept. When that catalog lacks a kind of thing the documents describe, declare it under `missing_entities` as the request asks and list its facts on it: spread over another entity, they become one property per thing.
+
+In the result, each fact and each link carries `provenance` (where the documents state it; a link several documents state names each of them), and `coverage` lists what the documents hold and the schema does not: `excluded` (the entities left out, each with its `sources` and its `reason`: `user`, `unlinked` or `cascade`), and `left_out` (layout, boilerplate). The facts of an excluded entity are in no property. An entity listed under `excluded` may be one the model shown at the pause did not hold: the reading of the facts names a kind of thing the first reading missed, and that entity joins the schema when the documents link it to one the root reaches, and is listed as `unlinked` or `cascade` otherwise. `added` lists the entities the schema holds although the pause did not show them: the reading of the facts declared them and a link reaches them, so nobody reviewed them. Relay to the user the entities under `added`, and those excluded as `unlinked` or `cascade`. Semantic IDs, when requested, go on the root and on shared entities only, decided per type: a type shared at one property carries one wherever it is used. A property that leads back to its own type is always shared; when it may hold facts of one record only, `suggestions` says to give it a separate type.
 
 The same reading applies to the user's own records: `create_schema_from_sample` builds a business model from `entity_samples` by default, and mirrors their structure with `keep_structure=true`.
 

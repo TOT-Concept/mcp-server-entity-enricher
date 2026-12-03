@@ -57,6 +57,8 @@ Not every flag is freely mutable through the property tool; its `flags` descript
 
 ## Read the correct version
 
+`get_schema` returns the whole document up to 50,000 characters. A larger one comes back without `schema_content`: `index` lists its root properties, its types and its enums, and `schema_omitted_chars` its size — read the parts you need with `get_schema_part`, or pass `full=true` when you need the whole document (to save a revised copy, for instance).
+
 `get_schema` defaults to the working copy. For a database-linked schema, request `version="published"` to inspect the document enrichment uses; the computed `input_contract` describes the enrichment contract even when reading the working copy. A linked schema without its first publication is not ready to sync. Unlinked drafts use their working copy directly.
 
 `input_contract.identifying_keys` guides naming; other input names are accepted. All `preserve` paths and keys for each supplied array item are enforced. An input carrying no value is refused. `input_contract_unsatisfied` returns the offending paths.

@@ -12,7 +12,7 @@ If you already have representative JSON instances, pass them to `create_schema_f
 
 `keep_structure` decides what the schema is organised around. Omitted, it is false for records you pass in and true with `sample_record_id`.
 
-- **Business model** (`keep_structure=false`): the records are read for what they mean — entities, the facts of each, their links — and the schema follows that model, whatever the layout of the records. The job pauses once on the entities it read; show them to the user and answer with `answer_job_question` (see `enricher://docs/documents`). Use it for an export, a spreadsheet, or any data whose shape is an accident of where it came from.
+- **Business model** (`keep_structure=false`): the records are read for what they mean — entities, the facts of each, their links — and the schema follows that model, whatever the layout of the records. The job pauses once on the model it read (entities, their sources and their links); show it to the user and answer with `answer_job_question` — `exclude` leaves entities out of the schema (see `enricher://docs/documents`). Use it for an export, a spreadsheet, or any data whose shape is an accident of where it came from.
 - **Kept structure** (`keep_structure=true`): the schema mirrors the samples field for field. Use it when another system expects exactly this shape, and for samples `generate_sample` produced, which already carry a settled shape. Everything below about consistent field names across samples applies to this choice.
 
 Ask the user when you cannot tell which one they need.
