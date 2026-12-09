@@ -1,5 +1,16 @@
 # Entity Enricher MCP Server
 
+[Entity Enricher](https://entityenricher.ai) is an AI harness for building enrichment
+workflows and relational databases. Start with documents, spreadsheets, or records from an
+existing database, and enrich them with information from the web and model knowledge.
+Describe what you want with a schema, where each field is a question for the model and the
+shape its answer must take; run it on one record or a batch, compare and combine several
+models, and deliver the results as normalized tables in a PostgreSQL or SQL Server database
+you control. The [plugin's README](plugin/README.md) presents it in full.
+
+This repository documents its MCP server and holds the plugin that installs it in Claude,
+Cursor and GitHub Copilot.
+
 A hosted [Model Context Protocol](https://modelcontextprotocol.io) server for
 [Entity Enricher](https://entityenricher.ai), available at
 `https://entityenricher.ai/api/mcp/` (Streamable HTTP).
