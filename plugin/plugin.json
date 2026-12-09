@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "entity-enricher",
   "version": "1.0.7",
-  "description": "AI Harness: Database Enricher",
+  "description": "Turn documents and records into enriched, structured data and relational tables, on the model you are talking to or on the platform's.",
   "author": {
     "name": "TOT Concept SAS",
     "url": "https://entityenricher.ai"
@@ -10,5 +10,11 @@
   "homepage": "https://entityenricher.ai",
   "repository": "https://github.com/TOT-Concept/mcp-server-entity-enricher",
   "license": "MIT",
-  "keywords": ["enrichment", "schema", "database", "structured-data", "mcp"]
+  "keywords": [
+    "enrichment",
+    "schema",
+    "database",
+    "structured-data",
+    "mcp"
+  ]
 }

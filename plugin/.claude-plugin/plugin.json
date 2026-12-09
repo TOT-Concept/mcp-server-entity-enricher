@@ -2,7 +2,7 @@
   "name": "entity-enricher",
   "displayName": "Entity Enricher",
   "version": "1.0.7",
-  "description": "AI Harness: Database Enricher",
+  "description": "Turn documents and records into enriched, structured data and relational tables, on the model you are talking to or on the platform's.",
   "author": {
     "name": "TOT Concept SAS",
     "url": "https://entityenricher.ai"
@@ -10,7 +10,13 @@
   "homepage": "https://entityenricher.ai",
   "repository": "https://github.com/TOT-Concept/mcp-server-entity-enricher",
   "license": "MIT",
-  "keywords": ["enrichment", "schema", "database", "structured-data", "mcp"],
+  "keywords": [
+    "enrichment",
+    "schema",
+    "database",
+    "structured-data",
+    "mcp"
+  ],
   "icon": "./assets/entity-enricher-logo.svg",
   "documentationUrl": "https://entityenricher.ai/docs/integrations/mcp",
   "supportUrl": "https://discord.gg/J6VMdmhvX",

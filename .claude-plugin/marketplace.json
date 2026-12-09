@@ -9,7 +9,7 @@
     {
       "name": "entity-enricher",
       "source": "./plugin",
-      "description": "AI Harness: Database Enricher",
+      "description": "Turn documents and records into enriched, structured data and relational tables, on the model you are talking to or on the platform's.",
       "category": "data"
     }
   ]

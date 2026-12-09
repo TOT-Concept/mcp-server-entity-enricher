@@ -173,20 +173,8 @@ installs them with the server. Without it, copy the folders into your client's s
 directory (Claude Code: `.claude/skills/` in a project, or `~/.claude/skills/`). They call
 the tools of this MCP server, which must be connected.
 
-| Skill | The user asks to |
-|---|---|
-| [`get-started`](plugin/skills/get-started/SKILL.md) | find out what Entity Enricher can do for them and where to begin |
-| [`create-schema`](plugin/skills/create-schema/SKILL.md) | get a schema from documents, from their own records or from a description |
-| [`refine-schema`](plugin/skills/refine-schema/SKILL.md) | review a schema, or add, rename, move or remove a field |
-| [`migrate-schema`](plugin/skills/migrate-schema/SKILL.md) | change a schema that already feeds a database, and publish the change |
-| [`enrich`](plugin/skills/enrich/SKILL.md) | enrich one entity or a list, or extract a file into a schema |
-| [`recover-run`](plugin/skills/recover-run/SKILL.md) | understand a run that failed or came back incomplete, and recover the failed part |
-| [`connect-database`](plugin/skills/connect-database/SKILL.md) | receive the data as tables in their own PostgreSQL or SQL Server database |
-| [`diagnose-sync`](plugin/skills/diagnose-sync/SKILL.md) | find why data is not arriving in their database |
-| [`query-data`](plugin/skills/query-data/SKILL.md) | ask questions about the synced data, or correct it |
-| [`choose-model`](plugin/skills/choose-model/SKILL.md) | compare models on their own task |
-| [`curate-vocabulary`](plugin/skills/curate-vocabulary/SKILL.md) | review duplicates and aliases among semantic IDs |
-| [`run-on-own-model`](plugin/skills/run-on-own-model/SKILL.md) | (no request of its own) answer a job's model calls on the agent's own model |
+The list, one line per skill with the request it answers, is in the
+[plugin's README](plugin/README.md#what-the-plugin-installs).
 
 ## Tools
 
