@@ -6,7 +6,7 @@ Design a reusable schema from reviewed examples, including identity, relationshi
 
 ## Choose the entry point
 
-If you already have representative JSON instances, pass them to `create_schema_from_sample` as `entity_samples`; a flat table (a spreadsheet or .csv file) goes as text in `samples_csv` instead — see below. If you already have a schema, use `save_schema`; a sample instance and a schema document are different inputs. Otherwise use `generate_sample` to design examples from a request or uploaded sources. Schema authoring requires the editor role. Generation and analysis incur model costs; mechanical edits do not call a model.
+If you already have representative JSON instances, pass them to `create_schema_from_sample` as `entity_samples`; a flat table (a spreadsheet or .csv file) goes as text in `samples_csv` instead — see below. If you already have a schema, use `save_schema`; a sample instance and a schema document are different inputs. Otherwise use `generate_sample` to design examples from a request or uploaded sources. Schema authoring requires the editor role. Generation runs on your own model by default and spends no credits there; on the platform it is billed. Analysis (`analyze_sample`, `analyze_schema`) always runs on the platform and is billed. Mechanical edits do not call a model.
 
 ## Choose the structure
 

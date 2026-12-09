@@ -1,0 +1,13 @@
+{
+  "name": "entity-enricher",
+  "version": "1.0.7",
+  "description": "AI Harness: Database Enricher",
+  "author": {
+    "name": "TOT Concept SAS"
+  },
+  "homepage": "https://entityenricher.ai",
+  "repository": "https://github.com/TOT-Concept/mcp-server-entity-enricher",
+  "license": "MIT",
+  "keywords": ["enrichment", "schema", "database", "structured-data", "mcp"],
+  "logo": "assets/entity-enricher-logo.svg"
+}

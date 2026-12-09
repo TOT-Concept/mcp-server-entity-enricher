@@ -1,0 +1,13 @@
+{
+  "name": "entity-enricher",
+  "description": "Entity Enricher: build enrichment schemas, enrich records and sync them to your own database.",
+  "owner": {
+    "name": "TOT Concept SAS"
+  },
+  "plugins": [
+    {
+      "name": "entity-enricher",
+      "source": "."
+    }
+  ]
+}

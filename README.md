@@ -49,6 +49,20 @@ Protocol details and edge cases — the opt-out onto platform models, the web-se
 concurrent requests, repair requests on enrichment, attachments, timeouts — are in the
 [delegated LLM calls](examples/recipes/llm-delegation.md) guide.
 
+## Install as a plugin
+
+The plugin bundles the server connection and the [skills](#skills) in one install. The
+first tool call opens the sign-in page (OAuth); there is no key to paste.
+
+| Client | Install |
+|---|---|
+| Claude Code | `claude plugin marketplace add TOT-Concept/mcp-server-entity-enricher`, then `claude plugin install entity-enricher@entity-enricher` (or in a session: `/plugin install entity-enricher --marketplace TOT-Concept/mcp-server-entity-enricher`) |
+| GitHub Copilot CLI | `copilot plugin marketplace add TOT-Concept/mcp-server-entity-enricher`, then `copilot plugin install entity-enricher@entity-enricher` |
+| Cursor | Add this repository as a plugin marketplace, then install **entity-enricher** |
+| VS Code | Add `TOT-Concept/mcp-server-entity-enricher` to the `chat.plugins.marketplaces` setting, then install **entity-enricher** |
+
+To connect only the server, without the skills, follow the quickstart below.
+
 ## Quickstart
 
 ### Option 1 — OAuth (recommended)
@@ -146,6 +160,33 @@ serves. Edit the source guides in the main repository, not these generated copie
 
 If a client cannot read MCP resources, use these public links. The guides complement
 individual tool contracts; ordinary calls do not require reading them all.
+
+## Skills
+
+A guide explains one area of the product. A skill starts from what the user asks: it gives
+the agent the procedure for that request — which tool to start with, which decisions belong
+to the user, what to report at the end — and points to the guides for the detail.
+
+The skills in [`skills/`](skills/) follow the [Agent Skills](https://agentskills.io/specification)
+format: one folder per skill, holding a `SKILL.md`. The [plugin](#install-as-a-plugin)
+installs them with the server. Without it, copy the folders into your client's skills
+directory (Claude Code: `.claude/skills/` in a project, or `~/.claude/skills/`). They call
+the tools of this MCP server, which must be connected.
+
+| Skill | The user asks to |
+|---|---|
+| [`get-started`](skills/get-started/SKILL.md) | find out what Entity Enricher can do for them and where to begin |
+| [`create-schema`](skills/create-schema/SKILL.md) | get a schema from documents, from their own records or from a description |
+| [`refine-schema`](skills/refine-schema/SKILL.md) | review a schema, or add, rename, move or remove a field |
+| [`migrate-schema`](skills/migrate-schema/SKILL.md) | change a schema that already feeds a database, and publish the change |
+| [`enrich`](skills/enrich/SKILL.md) | enrich one entity or a list, or extract a file into a schema |
+| [`recover-run`](skills/recover-run/SKILL.md) | understand a run that failed or came back incomplete, and recover the failed part |
+| [`connect-database`](skills/connect-database/SKILL.md) | receive the data as tables in their own PostgreSQL or SQL Server database |
+| [`diagnose-sync`](skills/diagnose-sync/SKILL.md) | find why data is not arriving in their database |
+| [`query-data`](skills/query-data/SKILL.md) | ask questions about the synced data, or correct it |
+| [`choose-model`](skills/choose-model/SKILL.md) | compare models on their own task |
+| [`curate-vocabulary`](skills/curate-vocabulary/SKILL.md) | review duplicates and aliases among semantic IDs |
+| [`run-on-own-model`](skills/run-on-own-model/SKILL.md) | (no request of its own) answer a job's model calls on the agent's own model |
 
 ## Tools
 
@@ -272,6 +313,6 @@ outcomes even when an output is present. Detailed recovery is in the enrichment 
 
 ## About this repository
 
-This public repository contains documentation and client examples. The server is embedded in
+This public repository contains documentation, client examples and agent skills. The server is embedded in
 the Entity Enricher backend and maintained in the private monorepo; this directory is synced
 as a git subtree. Licensed under the [MIT License](LICENSE).

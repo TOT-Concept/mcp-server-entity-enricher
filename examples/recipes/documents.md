@@ -55,7 +55,7 @@ In either mode a materially ambiguous request can pause. The response's `pause` 
 
 For a request combining media identification and research, first generate a source-mode sample with search off. Confirm the identity or uncertainty it reveals. Then call `generate_sample` without attachments, using the confirmed identity in the request or `typical_objects`, with web search enabled. The two calls produce separate records. Combine them explicitly in the conversation if needed; retain which facts came from the source and which were researched. Do not portray a guessed identity as confirmed.
 
-This is not a switch enabling web search in enrichment: the MCP `enrich_entity` and `start_batch_enrichment` tools currently do not expose that option. Do not claim those calls researched the web. The REST/UI surface has options the MCP wrappers do not expose.
+These two passes are for samples, whose source mode never searches. Enrichment needs no such split: `enrich_entity` and `start_batch_enrichment` take `attachment_ids` and `enable_web_search` in the same call. Say that a call researched the web only when it ran with `enable_web_search=true`.
 
 ## Carry sources into a schema
 
