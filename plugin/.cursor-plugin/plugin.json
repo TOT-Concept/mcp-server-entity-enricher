@@ -9,5 +9,5 @@
   "repository": "https://github.com/TOT-Concept/mcp-server-entity-enricher",
   "license": "MIT",
   "keywords": ["enrichment", "schema", "database", "structured-data", "mcp"],
-  "logo": "assets/entity-enricher-logo.svg"
+  "logo": "https://entityenricher.ai/entity-enricher-logo.svg"
 }

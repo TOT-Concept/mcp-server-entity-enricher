@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "entity-enricher",
-      "source": "./",
+      "source": "./plugin",
       "description": "AI Harness: Database Enricher",
       "category": "data"
     }

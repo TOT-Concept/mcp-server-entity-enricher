@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "entity-enricher",
-      "source": "."
+      "source": "plugin"
     }
   ]
 }

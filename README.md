@@ -167,7 +167,7 @@ A guide explains one area of the product. A skill starts from what the user asks
 the agent the procedure for that request — which tool to start with, which decisions belong
 to the user, what to report at the end — and points to the guides for the detail.
 
-The skills in [`skills/`](skills/) follow the [Agent Skills](https://agentskills.io/specification)
+The skills in [`plugin/skills/`](plugin/skills/) follow the [Agent Skills](https://agentskills.io/specification)
 format: one folder per skill, holding a `SKILL.md`. The [plugin](#install-as-a-plugin)
 installs them with the server. Without it, copy the folders into your client's skills
 directory (Claude Code: `.claude/skills/` in a project, or `~/.claude/skills/`). They call
@@ -175,18 +175,18 @@ the tools of this MCP server, which must be connected.
 
 | Skill | The user asks to |
 |---|---|
-| [`get-started`](skills/get-started/SKILL.md) | find out what Entity Enricher can do for them and where to begin |
-| [`create-schema`](skills/create-schema/SKILL.md) | get a schema from documents, from their own records or from a description |
-| [`refine-schema`](skills/refine-schema/SKILL.md) | review a schema, or add, rename, move or remove a field |
-| [`migrate-schema`](skills/migrate-schema/SKILL.md) | change a schema that already feeds a database, and publish the change |
-| [`enrich`](skills/enrich/SKILL.md) | enrich one entity or a list, or extract a file into a schema |
-| [`recover-run`](skills/recover-run/SKILL.md) | understand a run that failed or came back incomplete, and recover the failed part |
-| [`connect-database`](skills/connect-database/SKILL.md) | receive the data as tables in their own PostgreSQL or SQL Server database |
-| [`diagnose-sync`](skills/diagnose-sync/SKILL.md) | find why data is not arriving in their database |
-| [`query-data`](skills/query-data/SKILL.md) | ask questions about the synced data, or correct it |
-| [`choose-model`](skills/choose-model/SKILL.md) | compare models on their own task |
-| [`curate-vocabulary`](skills/curate-vocabulary/SKILL.md) | review duplicates and aliases among semantic IDs |
-| [`run-on-own-model`](skills/run-on-own-model/SKILL.md) | (no request of its own) answer a job's model calls on the agent's own model |
+| [`get-started`](plugin/skills/get-started/SKILL.md) | find out what Entity Enricher can do for them and where to begin |
+| [`create-schema`](plugin/skills/create-schema/SKILL.md) | get a schema from documents, from their own records or from a description |
+| [`refine-schema`](plugin/skills/refine-schema/SKILL.md) | review a schema, or add, rename, move or remove a field |
+| [`migrate-schema`](plugin/skills/migrate-schema/SKILL.md) | change a schema that already feeds a database, and publish the change |
+| [`enrich`](plugin/skills/enrich/SKILL.md) | enrich one entity or a list, or extract a file into a schema |
+| [`recover-run`](plugin/skills/recover-run/SKILL.md) | understand a run that failed or came back incomplete, and recover the failed part |
+| [`connect-database`](plugin/skills/connect-database/SKILL.md) | receive the data as tables in their own PostgreSQL or SQL Server database |
+| [`diagnose-sync`](plugin/skills/diagnose-sync/SKILL.md) | find why data is not arriving in their database |
+| [`query-data`](plugin/skills/query-data/SKILL.md) | ask questions about the synced data, or correct it |
+| [`choose-model`](plugin/skills/choose-model/SKILL.md) | compare models on their own task |
+| [`curate-vocabulary`](plugin/skills/curate-vocabulary/SKILL.md) | review duplicates and aliases among semantic IDs |
+| [`run-on-own-model`](plugin/skills/run-on-own-model/SKILL.md) | (no request of its own) answer a job's model calls on the agent's own model |
 
 ## Tools
 

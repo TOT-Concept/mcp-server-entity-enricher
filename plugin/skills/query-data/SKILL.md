@@ -36,7 +36,7 @@ Show the preview. Point out what the user may not expect:
 - a later enrichment writes its own value over the change, unless the value is pinned. Ask whether the value must be kept; pass `pin=true` only then;
 - a statement with no `WHERE` touches every entity of the type. It needs `every_entity=true`, on the user's explicit word.
 
-`confirm_entity_write(database_id=..., token=...)` applies the change. An answer of `conflict` means an entity changed since the preview: preview again. `ENRICH` starts a batch enrichment and returns its `job_id`.
+`confirm_entity_write` applies the change, given the database and the `token` the preview returned. An answer of `conflict` means an entity changed since the preview: preview again. `ENRICH` starts a batch enrichment and returns its `job_id`.
 
 ## 4. When the client does not answer
 
