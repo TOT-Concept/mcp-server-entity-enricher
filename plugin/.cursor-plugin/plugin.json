@@ -1,5 +1,6 @@
 {
   "name": "entity-enricher",
+  "displayName": "Entity Enricher",
   "version": "1.0.7",
   "description": "Turn documents and records into enriched, structured data and relational tables, on the model you are talking to or on the platform's.",
   "author": {
@@ -15,5 +16,5 @@
     "structured-data",
     "mcp"
   ],
-  "logo": "https://entityenricher.ai/entity-enricher-logo.svg"
+  "logo": "assets/entity-enricher-logo.svg"
 }
