@@ -137,10 +137,11 @@ Continue, Zed) — and for headless/CI use.
 
 ### Try it
 
-> List my Entity Enricher schemas, then enrich "Sanofi" against the pharmaceutical company
-> schema in English and French.
+> Build a competitor watch for Notion, Coda and Airtable (pricing, key features, funding,
+> latest launches), run it on two models, and flag where they disagree.
 
-The client discovers the tools, reads the selected schema and returns the result with a link.
+The client discovers the tools, has a schema generated and shows you a sample to review,
+then enriches the three companies and returns each result with a link.
 Automatic model selection is available; consequential choices are reviewed when needed.
 
 ## Guides and tool descriptions

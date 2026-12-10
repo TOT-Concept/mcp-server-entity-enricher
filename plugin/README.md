@@ -60,7 +60,7 @@ In claude.ai and Cowork, add **Entity Enricher** from the plugin directory.
 
 ## Try it
 
-- *Create a schema for pharmaceutical companies, show me a sample, and let me review it before saving.*
+- *Build a competitor watch for Notion, Coda and Airtable (pricing, key features, funding, latest launches), run it on two models, and flag where they disagree.*
 - *Here is a PDF of our product catalogue: build a schema from it and extract every product.*
 - *Enrich these twenty companies with my schema and tell me which fields stayed empty.*
 - *Send the results to my PostgreSQL database as tables.*
