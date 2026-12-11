@@ -24,22 +24,25 @@ ee-database applies it alongside ongoing data updates.
 
 ## Install
 
-In Claude Code:
+In GitHub Copilot CLI:
 
 ```
-/plugin install entity-enricher --marketplace TOT-Concept/mcp-server-entity-enricher
+copilot plugin marketplace add TOT-Concept/mcp-server-entity-enricher
+copilot plugin install entity-enricher@entity-enricher
 ```
 
-In claude.ai and Cowork, add **Entity Enricher** from the plugin directory.
+In Cursor, add this repository as a plugin marketplace, then install **entity-enricher**.
+In VS Code, add `TOT-Concept/mcp-server-entity-enricher` to the `chat.plugins.marketplaces`
+setting, then install **entity-enricher**.
 
 ## What the plugin installs
 
 - **The Entity Enricher connector**, the hosted server at `https://entityenricher.ai/api/mcp/`.
-  The first time Claude uses it, your browser opens the Entity Enricher sign-in page; once
-  you authorize it, Claude acts with your own account and role. There is no key to create
+  The first time the assistant uses it, your browser opens the Entity Enricher sign-in page; once
+  you authorize it, the assistant acts with your own account and role. There is no key to create
   or paste, and you can revoke the connection at any time under **Settings → API Keys →
   Connected Apps** in Entity Enricher.
-- **Twelve skills**, one per kind of request. Claude loads the matching skill on its own:
+- **Twelve skills**, one per kind of request. The assistant loads the matching skill on its own:
   it knows which step to start with, which decisions are yours to take, and what to report
   at the end.
 
@@ -56,7 +59,7 @@ In claude.ai and Cowork, add **Entity Enricher** from the plugin directory.
 | [`query-data`](skills/query-data/SKILL.md) | ask questions about the synced data, or correct it |
 | [`choose-model`](skills/choose-model/SKILL.md) | compare models on your own task |
 | [`curate-vocabulary`](skills/curate-vocabulary/SKILL.md) | review duplicates and aliases among semantic IDs |
-| [`run-on-own-model`](skills/run-on-own-model/SKILL.md) | (used by the others) answer a job's model calls on Claude's own model |
+| [`run-on-own-model`](skills/run-on-own-model/SKILL.md) | (used by the others) answer a job's model calls on the assistant's own model |
 
 ## Try it
 
@@ -76,7 +79,7 @@ that includes them.
 
 ## Good to know
 
-- A result that fits the schema is not thereby true. Claude reports which sources a run
+- A result that fits the schema is not thereby true. The assistant reports which sources a run
   really used, and which fields stayed empty or failed.
 - Entity Enricher never connects to your database and never needs its password.
 - What you enrich or upload is stored in your organization's account, under its retention

@@ -1,0 +1,16 @@
+{
+  "name": "entity-enricher",
+  "description": "Entity Enricher: build enrichment schemas, enrich records and sync them to your own database.",
+  "owner": {
+    "name": "TOT Concept SAS",
+    "url": "https://entityenricher.ai"
+  },
+  "plugins": [
+    {
+      "name": "entity-enricher",
+      "source": "./plugin",
+      "description": "Turn documents and records into enriched, structured data and relational tables, on the model you are talking to or on the platform's.",
+      "category": "data"
+    }
+  ]
+}
