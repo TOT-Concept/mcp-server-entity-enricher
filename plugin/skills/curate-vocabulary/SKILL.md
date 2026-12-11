@@ -50,4 +50,4 @@ Say what was merged, added or removed, the impact shown before each change, and 
 
 ## Guide
 
-`enricher://docs/semantic-ids` describes resolution, review and the change of embedding model. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.
+The `semantic-ids` guide describes resolution, review and the change of embedding model. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

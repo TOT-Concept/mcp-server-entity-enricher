@@ -55,4 +55,4 @@ Some failures are defects of the product, not mistakes of yours: a rejection who
 
 ## Guide
 
-`enricher://docs/llm-delegation` holds the full protocol. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.
+The `llm-delegation` guide holds the full protocol. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

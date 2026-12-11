@@ -50,13 +50,13 @@ Present it in the user's language as a short list, not as the raw payload:
 - an entity with `linked: false`: no link reaches it from the root, so it stays out whatever the answer, unless the user names the link in a remark;
 - the other possible roots (`pause.root_candidates`) and each question of `pause.questions`, whose default is already applied.
 
-Answer with `answer_job_question(job_id, answers={...})`: the user's exclusions, another root, a remark in their own words, or their answer to a question. The keys of `answers` are in `enricher://docs/documents`, § A schema from documents.
+Answer with `answer_job_question(job_id, answers={...})`: the user's exclusions, another root, a remark in their own words, or their answer to a question. The keys of `answers` are in the `documents` guide, § A schema from documents.
 
 No answers accepts the model as shown. A new root, a remark or an answer other than the default has the model read again, and the job pauses again: show the new model.
 
 The pause carries `expires_at`, ten minutes ahead: past it the run accepts the model as shown and carries on. A user who takes longer is normal. When they answer, read `get_job_status` first; if the run moved on or failed with `llm_request_timeout`, start it again and give their choice to the new pause. On your own model nothing was billed.
 
-After the pause, answer the requests that follow as `enricher://docs/documents` describes: they still list the excluded entities.
+After the pause, answer the requests that follow as the `documents` guide describes: they still list the excluded entities.
 
 On the platform's models the run does not pause and keeps every linked entity. Tell the user the review happens on the result instead.
 
@@ -88,6 +88,6 @@ When the run fails, give the `error_code` and its message rather than a guess. O
 
 The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
-- `enricher://docs/documents`: uploads, page limits, the pause on a model read from documents, what the result reports.
-- `enricher://docs/schema-from-sample`: sample review, the CSV rules, what generation normalizes.
-- `enricher://docs/schema-reference`: the schema document's format and the property tools.
+- `documents`: uploads, page limits, the pause on a model read from documents, what the result reports.
+- `schema-from-sample`: sample review, the CSV rules, what generation normalizes.
+- `schema-reference`: the schema document's format and the property tools.

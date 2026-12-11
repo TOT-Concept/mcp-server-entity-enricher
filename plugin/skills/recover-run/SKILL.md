@@ -37,6 +37,6 @@ Say what failed and why, what was recovered and how, which models produced the f
 
 The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
-- `enricher://docs/enrichment-and-fusion`, § Recover a failed model: `retry_expertises`, the lone model and the merge.
-- `enricher://docs/batch-enrichment`: partial failures of a list.
-- `enricher://docs/database-sync`, § Read the real outcome: why the database refuses or trims a result, and `sync_records_to_database`.
+- `enrichment-and-fusion`, § Recover a failed model: `retry_expertises`, the lone model and the merge.
+- `batch-enrichment`: partial failures of a list.
+- `database-sync`, § Read the real outcome: why the database refuses or trims a result, and `sync_records_to_database`.

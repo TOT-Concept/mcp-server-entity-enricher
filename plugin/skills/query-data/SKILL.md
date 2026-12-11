@@ -48,4 +48,4 @@ Give the answer, how the question was read and the query that ran. For a change,
 
 ## Guide
 
-`enricher://docs/database-sync`, section "Reading the database itself", holds the query language in full. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.
+The `database-sync` guide, section "Reading the database itself", holds the query language in full. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

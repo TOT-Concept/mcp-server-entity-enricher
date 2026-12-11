@@ -52,4 +52,4 @@ Name the model, and what the recommendation rests on: the scenario, the referenc
 
 ## Guide
 
-`enricher://docs/model-benchmark` holds the scenario types, the references and the reading of scores. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.
+The `model-benchmark` guide holds the scenario types, the references and the reading of scores. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

@@ -53,4 +53,4 @@ List the changes applied, the corrections the server made, and what was refused 
 
 ## Guide
 
-`enricher://docs/schema-reference` holds the document format, every flag and the path syntax. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.
+The `schema-reference` guide holds the document format, every flag and the path syntax. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

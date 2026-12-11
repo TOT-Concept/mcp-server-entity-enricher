@@ -6,8 +6,6 @@
   "author": {
     "name": "TOT Concept SAS"
   },
-  "homepage": "https://entityenricher.ai",
-  "repository": "https://github.com/TOT-Concept/mcp-server-entity-enricher",
   "license": "MIT",
   "keywords": [
     "enrichment",

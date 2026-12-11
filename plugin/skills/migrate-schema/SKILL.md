@@ -50,5 +50,5 @@ Say what was published, which statements ran or are waiting, what the user appro
 
 The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
-- `enricher://docs/database-sync`: publication, migrations, what each database engine does differently.
-- `enricher://docs/schema-reference`: renames and the flags that shape the tables.
+- `database-sync`: publication, migrations, what each database engine does differently.
+- `schema-reference`: renames and the flags that shape the tables.

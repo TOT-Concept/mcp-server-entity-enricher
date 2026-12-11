@@ -28,4 +28,4 @@ Name the stage where the data stops, what you saw there, and the remedy. Say wha
 
 ## Guide
 
-`enricher://docs/database-sync` describes every stage: § Read the real outcome for stages 2 and 3, § Publish and connect for stage 4, § Reading the database itself for stage 5. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.
+The `database-sync` guide describes every stage: § Read the real outcome for stages 2 and 3, § Publish and connect for stage 4, § Reading the database itself for stage 5. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

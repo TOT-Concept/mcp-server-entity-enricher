@@ -68,6 +68,6 @@ Say what exists now: the registration, the tables and their keys, what is locked
 
 The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
-- `enricher://docs/database-sync`: identity and ownership, the options, publication, the client, what each engine does differently.
-- `enricher://docs/schema-reference`: the flags the property tools set.
-- `enricher://docs/enrichment-and-fusion`: reading a result's database outcome.
+- `database-sync`: identity and ownership, the options, publication, the client, what each engine does differently.
+- `schema-reference`: the flags the property tools set.
+- `enrichment-and-fusion`: reading a result's database outcome.

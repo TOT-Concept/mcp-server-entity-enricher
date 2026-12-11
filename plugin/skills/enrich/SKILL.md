@@ -53,13 +53,13 @@ Follow a batch with `get_job_status`, on its entity counters. Read its records w
 
 An answer that fits the schema, or on which two models agree, is not thereby true or current. Present the values as what the run returned.
 
-When part of a run failed, do not start it all again. `enricher://docs/enrichment-and-fusion` gives the way back: `retry_expertises` on the record that holds failed domains, or the missing model alone with `enrich_entity` and `database_sync=false`, followed by `merge_records`. A run refused for lack of credits is not retried: tell the user.
+When part of a run failed, do not start it all again. The `enrichment-and-fusion` guide gives the way back: `retry_expertises` on the record that holds failed domains, or the missing model alone with `enrich_entity` and `database_sync=false`, followed by `merge_records`. A run refused for lack of credits is not retried: tell the user.
 
 ## Guides
 
 The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
-- `enricher://docs/enrichment-and-fusion`: preparing a run, reading its result, recovering a failed model.
-- `enricher://docs/batch-enrichment`: a list of entities, its counters and partial failures.
-- `enricher://docs/documents`: uploads, formats and page limits.
-- `enricher://docs/database-sync`: admission and delivery to the user's database.
+- `enrichment-and-fusion`: preparing a run, reading its result, recovering a failed model.
+- `batch-enrichment`: a list of entities, its counters and partial failures.
+- `documents`: uploads, formats and page limits.
+- `database-sync`: admission and delivery to the user's database.

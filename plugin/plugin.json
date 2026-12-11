@@ -4,11 +4,8 @@
   "version": "1.0.8",
   "description": "Turn documents and records into enriched, structured data and relational tables, on the model you are talking to or on the platform's.",
   "author": {
-    "name": "TOT Concept SAS",
-    "url": "https://entityenricher.ai"
+    "name": "TOT Concept SAS"
   },
-  "homepage": "https://entityenricher.ai",
-  "repository": "https://github.com/TOT-Concept/mcp-server-entity-enricher",
   "license": "MIT",
   "keywords": [
     "enrichment",

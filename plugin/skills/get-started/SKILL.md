@@ -49,4 +49,4 @@ For a question about the product that neither the tools nor the guides answer, `
 
 ## Guides
 
-`enricher://docs` is the index of the guides, one per area of the product. A client that cannot read MCP resources finds them in the examples/recipes folder of this plugin's public repository.
+The server's guides are MCP resources, one per area of the product. A client that cannot read MCP resources finds them in the examples/recipes folder of this plugin's public repository.
