@@ -1,7 +1,7 @@
 ---
 name: diagnose-sync
 description: Find why data enriched by Entity Enricher is not arriving in the user's database, or arrives incomplete. Use when the user says rows of an Entity Enricher sync are missing, its database is empty or out of date, the sync is stuck or in quarantine, the ee-database client does not connect, or an Entity Enricher result shows a database status of waiting, partial or rejected.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected, and a schema linked to a database.
+compatibility: Requires the Entity Enricher MCP server connected, and a schema linked to a database.
 ---
 
 # Find why data does not reach the database
@@ -28,4 +28,4 @@ Name the stage where the data stops, what you saw there, and the remedy. Say wha
 
 ## Guide
 
-`enricher://docs/database-sync` describes every stage: § Read the real outcome for stages 2 and 3, § Publish and connect for stage 4, § Reading the database itself for stage 5. A client that cannot read MCP resources finds it at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+`enricher://docs/database-sync` describes every stage: § Read the real outcome for stages 2 and 3, § Publish and connect for stage 4, § Reading the database itself for stage 5. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

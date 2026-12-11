@@ -1,7 +1,7 @@
 ---
 name: create-schema
 description: Create an Entity Enricher schema from the user's documents, from their own records (JSON, CSV, a spreadsheet, a database export) or from a plain description of an entity type. Use when the user asks Entity Enricher for a schema, a data model or the fields to extract, or has chosen Entity Enricher to turn their files or records into structured data. A request to structure a document that does not name Entity Enricher is not enough, so ask whether the user wants Entity Enricher to process it before using this skill.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role or above.
+compatibility: Requires the Entity Enricher MCP server connected with an account that holds the editor role or above.
 ---
 
 # Create a schema
@@ -86,7 +86,7 @@ When the run fails, give the `error_code` and its message rather than a guess. O
 
 ## Guides
 
-The guides are MCP resources. A client that cannot read resources finds the same texts at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
 - `enricher://docs/documents`: uploads, page limits, the pause on a model read from documents, what the result reports.
 - `enricher://docs/schema-from-sample`: sample review, the CSV rules, what generation normalizes.

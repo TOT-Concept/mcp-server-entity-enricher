@@ -1,7 +1,7 @@
 ---
 name: refine-schema
 description: Review and change an existing Entity Enricher schema, one property at a time. Use when the user asks to review, clean up or improve an Entity Enricher schema, to add, rename, move, retype or remove one of its fields, to make a field multilingual, required or supplied by the caller, to close a list of allowed values, or to turn repeated fields into an entity of their own.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role or above.
+compatibility: Requires the Entity Enricher MCP server connected with an account that holds the editor role or above.
 ---
 
 # Review and change a schema
@@ -53,4 +53,4 @@ List the changes applied, the corrections the server made, and what was refused 
 
 ## Guide
 
-`enricher://docs/schema-reference` holds the document format, every flag and the path syntax. A client that cannot read MCP resources finds it at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+`enricher://docs/schema-reference` holds the document format, every flag and the path syntax. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

@@ -1,7 +1,7 @@
 ---
 name: run-on-own-model
 description: Answer the model calls an Entity Enricher job hands back when it runs on your own model, which is the default of every start tool. Use as soon as an Entity Enricher tool result or job status carries llm_requests or pending_llm_requests, and before starting an enrichment, a batch, a sample, a schema generation, a database-model classification or an arbitrated merge without use_platform_models=true.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected.
+compatibility: Requires the Entity Enricher MCP server connected.
 ---
 
 # Run a job on your own model
@@ -55,4 +55,4 @@ Some failures are defects of the product, not mistakes of yours: a rejection who
 
 ## Guide
 
-`enricher://docs/llm-delegation` holds the full protocol. A client that cannot read MCP resources finds it at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+`enricher://docs/llm-delegation` holds the full protocol. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

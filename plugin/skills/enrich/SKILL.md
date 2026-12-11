@@ -1,7 +1,7 @@
 ---
 name: enrich
 description: Enrich one entity or a list of entities against an Entity Enricher schema, from model knowledge, a web search or the user's documents, and report what was really obtained. Use when the user asks Entity Enricher to enrich, complete or fill in records, to extract a file into one of its schemas, or to process a list or a spreadsheet of records with one of its schemas.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected, and a saved schema.
+compatibility: Requires the Entity Enricher MCP server connected, and a saved schema.
 ---
 
 # Enrich entities
@@ -57,7 +57,7 @@ When part of a run failed, do not start it all again. `enricher://docs/enrichmen
 
 ## Guides
 
-The guides are MCP resources. A client that cannot read resources finds the same texts at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
 - `enricher://docs/enrichment-and-fusion`: preparing a run, reading its result, recovering a failed model.
 - `enricher://docs/batch-enrichment`: a list of entities, its counters and partial failures.

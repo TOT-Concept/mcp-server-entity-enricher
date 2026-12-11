@@ -1,7 +1,7 @@
 ---
 name: recover-run
 description: Find what failed in an Entity Enricher enrichment and recover only that part. Use when an Entity Enricher run failed or timed out, when its result is partial, misses values or lists failed models, when one of its batches skipped or lost entities, when its job cannot be found, or when the database rejected or only partly accepted its result.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected.
+compatibility: Requires the Entity Enricher MCP server connected.
 ---
 
 # Recover a failed or partial run
@@ -35,7 +35,7 @@ Say what failed and why, what was recovered and how, which models produced the f
 
 ## Guides
 
-The guides are MCP resources. A client that cannot read resources finds the same texts at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
 - `enricher://docs/enrichment-and-fusion`, § Recover a failed model: `retry_expertises`, the lone model and the merge.
 - `enricher://docs/batch-enrichment`: partial failures of a list.

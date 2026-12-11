@@ -1,7 +1,7 @@
 ---
 name: choose-model
 description: Compare models on the user's own Entity Enricher task with a benchmark and recommend one. Use when the user asks which model is best, cheapest or fastest for an Entity Enricher enrichment, sample generation or schema generation, wants to compare models on one, or asks why Entity Enricher picked a model automatically.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an owner account on a plan that includes model benchmarks.
+compatibility: Requires the Entity Enricher MCP server connected with an owner account on a plan that includes model benchmarks.
 ---
 
 # Choose a model with a benchmark
@@ -52,4 +52,4 @@ Name the model, and what the recommendation rests on: the scenario, the referenc
 
 ## Guide
 
-`enricher://docs/model-benchmark` holds the scenario types, the references and the reading of scores. A client that cannot read MCP resources finds it at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+`enricher://docs/model-benchmark` holds the scenario types, the references and the reading of scores. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

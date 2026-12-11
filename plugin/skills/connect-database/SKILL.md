@@ -1,7 +1,7 @@
 ---
 name: connect-database
-description: Connect an Entity Enricher schema to the user's own PostgreSQL or SQL Server database, so that enriched entities arrive there as relational tables with keys and relationships. Use when the user wants the data of an Entity Enricher schema in their database, asks for its tables, a sync or a replica, or asks how to install or pair the ee-database client.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an owner account on a plan that includes database sync, a saved schema, and a machine that reaches the target database to run the ee-database client.
+description: Connect an Entity Enricher schema to the user's own PostgreSQL or SQL Server database, so that enriched entities arrive there as relational tables with keys and relationships. Use when the user wants the data of an Entity Enricher schema in their database, asks for its tables, a sync or a replica, or asks how to set up the ee-database client.
+compatibility: Requires the Entity Enricher MCP server connected with an owner account on a plan that includes database sync, a saved schema, and a machine that reaches the target database to run the ee-database client.
 ---
 
 # Connect a schema to the user's database
@@ -48,7 +48,7 @@ Nothing reaches the database before the first publication.
 
 A machine already connected as a sync host can create the database and start the sync by itself. With exactly one such host, registration assigned it. With several, `connected_hosts` lists them: ask the user, then `assign_sync_host(database_id=..., host=...)`.
 
-Otherwise `get_database_setup_instructions(database_id=...)` returns the commands that install, pair and run the client. Give them to the user as returned, to run on the machine that reaches the database. Pairing opens a page in their browser where the owner confirms; the credential goes straight to the client and never through this conversation. Do not make up a path, a flag or a secret.
+Otherwise `get_database_setup_instructions(database_id=...)` returns the steps that set up the client. Give them to the user as returned, to run on the machine that reaches the database. Pairing opens a page in their browser where the owner confirms; the credential goes straight to the client and never through this conversation. Do not make up a path, a flag or a secret.
 
 ## 6. Check the first delivery
 
@@ -66,7 +66,7 @@ Say what exists now: the registration, the tables and their keys, what is locked
 
 ## Guides
 
-The guides are MCP resources. A client that cannot read resources finds the same texts at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
 - `enricher://docs/database-sync`: identity and ownership, the options, publication, the client, what each engine does differently.
 - `enricher://docs/schema-reference`: the flags the property tools set.

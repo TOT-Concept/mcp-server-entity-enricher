@@ -1,7 +1,7 @@
 ---
 name: get-started
 description: Explain what Entity Enricher can do and take the user to the right first step. Use when the user asks what Entity Enricher can do, how to start with it, or what it can do with their documents or their data.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected.
+compatibility: Requires the Entity Enricher MCP server connected.
 ---
 
 # Get started with Entity Enricher
@@ -49,4 +49,4 @@ For a question about the product that neither the tools nor the guides answer, `
 
 ## Guides
 
-`enricher://docs` is the index of the guides, one per area of the product. A client that cannot read MCP resources finds them at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+`enricher://docs` is the index of the guides, one per area of the product. A client that cannot read MCP resources finds them in the examples/recipes folder of this plugin's public repository.

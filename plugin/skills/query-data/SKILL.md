@@ -1,7 +1,7 @@
 ---
 name: query-data
 description: Answer questions about the entities in the database an Entity Enricher schema syncs to, and correct their values. Use when the user asks how many, which or what about the data Entity Enricher enriched, wants a list, a filter or a count of it, asks to see the tables of an Entity Enricher sync, or asks to change, add, delete or enrich again some of its entities.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected, a schema linked to a database, and an ee-database client (1.8.0 or later) running with queries enabled.
+compatibility: Requires the Entity Enricher MCP server connected, a schema linked to a database, and an ee-database client (1.8.0 or later) running with queries enabled.
 ---
 
 # Query and correct the data
@@ -48,4 +48,4 @@ Give the answer, how the question was read and the query that ran. For a change,
 
 ## Guide
 
-`enricher://docs/database-sync`, section "Reading the database itself", holds the query language in full. A client that cannot read MCP resources finds it at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+`enricher://docs/database-sync`, section "Reading the database itself", holds the query language in full. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

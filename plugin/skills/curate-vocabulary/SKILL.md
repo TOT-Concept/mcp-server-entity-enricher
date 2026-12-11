@@ -1,7 +1,7 @@
 ---
 name: curate-vocabulary
 description: Review and curate an organization's Entity Enricher semantic IDs, the vocabulary that lets Entity Enricher recognise the same thing under different spellings. Use when the user says two Entity Enricher concepts are the same or were wrongly merged, asks to review their duplicates, to add or import a list of terms, to rename or remove an alias, or to delete concepts.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role, and the owner role to merge, to create concepts in bulk or to clear a whole type.
+compatibility: Requires the Entity Enricher MCP server connected with an account that holds the editor role, and the owner role to merge, to create concepts in bulk or to clear a whole type.
 ---
 
 # Curate the vocabulary of semantic IDs
@@ -50,4 +50,4 @@ Say what was merged, added or removed, the impact shown before each change, and 
 
 ## Guide
 
-`enricher://docs/semantic-ids` describes resolution, review and the change of embedding model. A client that cannot read MCP resources finds it at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+`enricher://docs/semantic-ids` describes resolution, review and the change of embedding model. A client that cannot read MCP resources finds it in the examples/recipes folder of this plugin's public repository.

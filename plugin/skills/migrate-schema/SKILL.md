@@ -1,7 +1,7 @@
 ---
 name: migrate-schema
 description: Change an Entity Enricher schema that is already linked to a database and publish the change safely. Use when the user edits, renames, retypes or removes fields of an Entity Enricher schema whose data syncs to their database, asks why such a change has not reached the database, or asks to publish an Entity Enricher schema.
-compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role or above, and a schema linked to a database.
+compatibility: Requires the Entity Enricher MCP server connected with an account that holds the editor role or above, and a schema linked to a database.
 ---
 
 # Change a schema linked to a database
@@ -48,7 +48,7 @@ Say what was published, which statements ran or are waiting, what the user appro
 
 ## Guides
 
-The guides are MCP resources. A client that cannot read resources finds the same texts at https://github.com/TOT-Concept/mcp-server-entity-enricher/tree/main/examples/recipes.
+The guides are MCP resources. A client that cannot read resources finds the same texts in the examples/recipes folder of this plugin's public repository.
 
 - `enricher://docs/database-sync`: publication, migrations, what each database engine does differently.
 - `enricher://docs/schema-reference`: renames and the flags that shape the tables.
