@@ -321,6 +321,7 @@ outcomes even when an output is present. Detailed recovery is in the enrichment 
 | Path | Contents |
 |---|---|
 | [`plugin/`](plugin/) | The plugin package: a manifest per client (Agent Plugins `plugin.json`, `.claude-plugin/`, `.cursor-plugin/`), the server connection (`mcp.json`, `.mcp.json`), the logos in `assets/`, and the [skills](#skills) |
+| [`openai-plugin/`](openai-plugin/) | The package submitted to OpenAI (ChatGPT, Codex) as a ZIP, with the logos and skills of `plugin/`: its server connection carries the OAuth block OpenAI requires, which the other clients refuse |
 | [`.claude-plugin/`](.claude-plugin/), [`.cursor-plugin/`](.cursor-plugin/) | The marketplaces that list the plugin, read by Claude Code, Copilot CLI and Cursor |
 | [`server.json`](server.json) | The server's entry in the [MCP Registry](https://registry.modelcontextprotocol.io) |
 | [`examples/`](examples/) | Configurations to connect the server without the plugin, and the [guides](#guides-and-tool-descriptions) the server serves as resources |

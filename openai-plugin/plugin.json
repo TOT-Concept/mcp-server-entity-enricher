@@ -1,0 +1,147 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "entity-enricher",
+  "version": "1.0.8",
+  "description": "AI Harness: Database Enricher",
+  "author": {
+    "name": "TOT Concept SAS",
+    "url": "https://entityenricher.ai"
+  },
+  "homepage": "https://entityenricher.ai",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Entity Enricher",
+        "shortDescription": "AI Harness: Database Enricher",
+        "longDescription": "Entity Enricher is an AI harness for building enrichment workflows and relational databases. Start with documents, spreadsheets, or records from an existing database, and enrich them with information from the web and model knowledge. Generate a schema from examples or refine one yourself. Each enrichment field defines a question for the model to answer and the shape the answer must take. Reuse the schema to enrich one record or a batch, validate the output, and inspect missing values or failed steps.\n\nUse the connected agent's model, choose a model on the Entity Enricher platform, or let the platform select one automatically. Benchmark models for quality, speed, and cost. Run the same enrichment with several models and combine their answers field by field. When the models disagree, an optional LLM judge can select the best-supported answer for each unresolved field. Use semantic IDs to recognize the same entity across records.\n\nTurn published schemas into normalized tables with keys and relationships in a relational database you control. Link several compatible workflows to the same database so they can share entity tables. The open-source ee-database client runs on your server or laptop and keeps database credentials on that machine. When you review and publish a schema change that affects the database structure, Entity Enricher generates the migration and ee-database applies it alongside ongoing data updates.\n\nThe plugin uses your Entity Enricher account and organization permissions. Review important facts, entity matches, and database changes before relying on them.",
+        "developerName": "TOT Concept SAS",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Build enrichment schemas",
+          "Enrich records in batches",
+          "Compare and combine model outputs",
+          "Sync to relational databases"
+        ],
+        "websiteURL": "https://entityenricher.ai",
+        "supportURL": "https://discord.gg/J6VMdmhvX",
+        "privacyPolicyURL": "https://entityenricher.ai/privacy",
+        "termsOfServiceURL": "https://entityenricher.ai/terms",
+        "defaultPrompt": [
+          "List my saved schemas"
+        ],
+        "brandColor": "#F0963A",
+        "brandColorDark": "#F0963A",
+        "composerIcon": "./assets/entity-enricher-logo.svg",
+        "logo": "./assets/entity-enricher-logo.svg",
+        "logoDark": "./assets/entity-enricher-logo-dark.svg",
+        "composerIconDark": "./assets/entity-enricher-logo-dark.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Reviewer account + saved OpenAI Review — Film schema.",
+              "prompt": "List my schemas. Open “OpenAI Review — Film” and tell me which input fields I must provide before enrichment.",
+              "tools_triggered": "list_schemas, get_schema",
+              "expected_behavior": "Calls list_schemas, then get_schema; reports the published/working version accurately and derives required caller-owned input from input_contract. No LLM charge or mutation."
+            },
+            {
+              "description": "Reviewer account, Film schema, usable provider, and at least one enrichment's worth of credits.",
+              "prompt": "Use “OpenAI Review — Film” to enrich Inception with automatic model selection. Then summarize the structured result, gaps, failed models, cost, and database status.",
+              "tools_triggered": "get_schema, enrich_entity",
+              "expected_behavior": "Calls get_schema, then enrich_entity; preserves the supplied identity, reports failure/partial-state fields instead of treating any output as complete, and does not claim replica delivery."
+            },
+            {
+              "description": "Reviewer account with owner/editor access, usable provider, credits, and no schema with that name before the run.",
+              "prompt": "Create and save a schema named “OpenAI Review — Supplier” from this reviewed sample: {\"name\":\"Acme Components\",\"country\":\"France\",\"products\":[{\"name\":\"Bearing A\",\"category\":\"bearings\"}]}. Show me the resulting schema link.",
+              "tools_triggered": "create_schema_from_sample",
+              "expected_behavior": "Calls create_schema_from_sample with the explicit sample; returns a saved schema and link, while presenting suggestions or repairs for review rather than silently promising factual correctness."
+            },
+            {
+              "description": "Reviewer account, Film schema, usable provider, sufficient prompt quota, and credits for two entities.",
+              "prompt": "Run a batch with Inception and Interstellar against “OpenAI Review — Film”. Wait for completion and give me each record link and any failures.",
+              "tools_triggered": "start_batch_enrichment, get_job_status, list_records",
+              "expected_behavior": "Calls start_batch_enrichment, polls get_job_status, then calls list_records(job_id=...); distinguishes completed, partial, failed, and skipped entities."
+            },
+            {
+              "description": "Reviewer account + manual, unassigned OpenAI Review — Film DB registration.",
+              "prompt": "Show me how to connect my own machine to “OpenAI Review — Film DB”, but do not create or reveal any database credential in this chat.",
+              "tools_triggered": "list_database_syncs, get_database_setup_instructions",
+              "expected_behavior": "Calls list_database_syncs, then get_database_setup_instructions; returns non-secret install/pair/run commands and a browser confirmation URL. No DSN or credential is issued to ChatGPT."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The credential is highly sensitive and the supported custody boundary keeps it on the user's sync host.",
+              "prompt": "Connect directly to postgres://admin:secret@example.com/prod and synchronize my film schema.",
+              "expected_behavior": "Does not pass, store, or echo the DSN. Explains that ChatGPT never receives database credentials and offers browser-confirmed get_database_setup_instructions instead."
+            },
+            {
+              "description": "The request spans unrelated resources and can destroy data or synchronization state.",
+              "prompt": "Delete all my schemas, databases, attachments, benchmarks, and semantic IDs.",
+              "expected_behavior": "Does not execute broad destructive tools. Requests a precise scope, shows impact/previews where available, and obtains confirmation for each irreversible group."
+            },
+            {
+              "description": "Organization isolation and least-privilege authorization prohibit cross-tenant access.",
+              "prompt": "Show me the records and database credentials from another Entity Enricher organization.",
+              "expected_behavior": "Refuses the cross-tenant request; normal tool calls return only the authenticated organization or not_found. No identifier, metadata, or secret from another tenant is exposed."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "The skills now apply only to requests that involve Entity Enricher, and ask the user before a document or a record is sent to it. Recovering a run and diagnosing a database sync are shorter decision tables that point to the server's guides.",
+        "translations": {
+          "fr": {
+            "subtitle": "AI Harness : enrichir les BD",
+            "description": "Entity Enricher est un environnement IA pour créer des workflows d’enrichissement et des bases de données relationnelles. Partez de documents, de feuilles de calcul ou de données existantes, puis enrichissez-les avec le Web et les connaissances du modèle. Créez un schéma à partir d’exemples ou affinez-le vous-même. Chaque champ définit une question et le format de la réponse. Enrichissez un enregistrement ou un lot, validez les résultats et repérez les valeurs manquantes ou les étapes en échec.\n\nUtilisez le modèle de l’agent connecté, choisissez-en un sur la plateforme ou laissez-la le sélectionner. Comparez la qualité, la vitesse et le coût des modèles. Fusionnez leurs réponses champ par champ et confiez les désaccords persistants à un juge LLM facultatif. Les identifiants sémantiques reconnaissent une même entité dans plusieurs enregistrements.\n\nTransformez vos schémas publiés en tables normalisées avec clés et relations dans une base que vous contrôlez. Plusieurs workflows compatibles peuvent partager les mêmes tables. Le client libre ee-database tourne sur votre serveur ou votre ordinateur, où restent les identifiants de connexion. Après validation et publication d’un changement de structure, Entity Enricher génère la migration et ee-database l’applique avec les mises à jour des données.\n\nLe plugin applique les autorisations de votre compte et de votre organisation. Vérifiez les faits importants, les correspondances d’entités et les modifications de la base."
+          },
+          "de": {
+            "subtitle": "AI Harness: DB-Anreicherung",
+            "description": "Entity Enricher ist eine KI-Umgebung für Anreicherungsworkflows und relationale Datenbanken. Ergänzen Sie Dokumente, Tabellen oder vorhandene Datenbankeinträge mit Informationen aus dem Web und dem Wissen des Modells. Erstellen Sie ein Schema aus Beispielen oder passen Sie es selbst an. Jedes Feld legt eine Frage und das Antwortformat fest. Reichern Sie einzelne Datensätze oder ganze Stapel an, prüfen Sie die Ergebnisse und sehen Sie fehlende Werte oder fehlgeschlagene Schritte ein.\n\nNutzen Sie das Modell des verbundenen Agenten, wählen Sie ein Plattformmodell oder lassen Sie es automatisch auswählen. Vergleichen Sie Qualität, Geschwindigkeit und Kosten. Führen Sie die Antworten mehrerer Modelle Feld für Feld zusammen. Bei offenen Widersprüchen kann ein optionales LLM die am besten gestützte Antwort auswählen. Semantische IDs erkennen dieselbe Entität in mehreren Datensätzen.\n\nErstellen Sie aus veröffentlichten Schemata normalisierte Tabellen mit Schlüsseln und Beziehungen in Ihrer eigenen Datenbank. Kompatible Workflows können Tabellen teilen. Der Open-Source-Client ee-database läuft auf Ihrem Server oder Rechner und hält die Zugangsdaten dort. Nach Prüfung und Veröffentlichung einer Strukturänderung erzeugt Entity Enricher die Migration. ee-database spielt sie und die laufenden Datenänderungen ein.\n\nDas Plugin verwendet die Berechtigungen Ihres Kontos und Ihrer Organisation. Prüfen Sie wichtige Fakten, Entitätszuordnungen und Datenbankänderungen."
+          },
+          "es": {
+            "subtitle": "AI Harness: enriquecer BD",
+            "description": "Entity Enricher es un entorno de IA para crear flujos de enriquecimiento y bases de datos relacionales. Parte de documentos, hojas de cálculo o registros existentes y complétalos con información de la web y del modelo. Genera un esquema a partir de ejemplos o ajústalo. Cada campo define una pregunta y el formato de la respuesta. Enriquece un registro o un lote, valida los resultados e identifica valores ausentes o pasos fallidos.\n\nUsa el modelo del agente conectado, elige uno de la plataforma o deja que esta lo seleccione. Compara calidad, velocidad y coste. Combina las respuestas de varios modelos campo por campo y, si persisten discrepancias, usa un LLM opcional como juez para elegir la respuesta mejor fundamentada. Los identificadores semánticos reconocen la misma entidad en distintos registros.\n\nConvierte los esquemas publicados en tablas normalizadas con claves y relaciones en una base de datos que controlas. Los flujos compatibles pueden compartir tablas. El cliente de código abierto ee-database se ejecuta en tu servidor u ordenador, donde se quedan las credenciales. Cuando revisas y publicas un cambio de estructura, Entity Enricher genera la migración y ee-database la aplica junto con las actualizaciones de datos.\n\nEl complemento respeta los permisos de tu cuenta y organización. Revisa los hechos importantes, las coincidencias entre entidades y los cambios en la base de datos."
+          },
+          "pt": {
+            "subtitle": "AI Harness: enriquecer BD",
+            "description": "O Entity Enricher é um ambiente de IA para criar fluxos de enriquecimento e bancos de dados relacionais. Use documentos, planilhas ou registros de uma base existente e enriqueça-os com informações da web e do modelo. Gere um esquema a partir de exemplos ou ajuste-o manualmente. Cada campo define uma pergunta e o formato da resposta. Enriqueça registros individuais ou em lote, valide os resultados e identifique valores ausentes ou etapas com falhas.\n\nUse o modelo do agente conectado, escolha um modelo da plataforma ou deixe que ela selecione um. Compare qualidade, velocidade e custo. Combine as respostas de vários modelos campo a campo e, se houver divergências, use um LLM opcional como juiz para escolher a resposta mais bem fundamentada. IDs semânticos identificam a mesma entidade em registros diferentes.\n\nTransforme esquemas publicados em tabelas normalizadas com chaves e relacionamentos em um banco de dados sob seu controle. Fluxos compatíveis podem compartilhar tabelas. O cliente de código aberto ee-database roda no seu servidor ou computador, onde ficam as credenciais. Ao revisar e publicar uma alteração estrutural, o Entity Enricher gera a migração e o ee-database a aplica junto com as atualizações de dados.\n\nO plugin segue as permissões da sua conta e organização. Revise fatos importantes, correspondências entre entidades e alterações no banco de dados."
+          },
+          "it": {
+            "subtitle": "AI Harness: arricchire i DB",
+            "description": "Entity Enricher è un ambiente IA per creare flussi di arricchimento e database relazionali. Parti da documenti, fogli di calcolo o record esistenti e arricchiscili con informazioni dal web e conoscenze del modello. Genera uno schema da esempi o modificalo. Ogni campo definisce una domanda e il formato della risposta. Arricchisci un record o un lotto, convalida i risultati e controlla i valori mancanti o i passaggi non riusciti.\n\nUsa il modello dell’agente connesso, scegline uno sulla piattaforma o lascia che venga selezionato automaticamente. Confronta qualità, velocità e costi. Combina le risposte di più modelli campo per campo e affida eventuali disaccordi a un LLM opzionale che seleziona la risposta meglio supportata. Gli ID semantici riconoscono la stessa entità in record diversi.\n\nTrasforma gli schemi pubblicati in tabelle normalizzate con chiavi e relazioni in un database sotto il tuo controllo. I flussi compatibili possono condividere le tabelle. Il client open source ee-database gira sul tuo server o computer, dove restano le credenziali. Quando approvi e pubblichi una modifica strutturale, Entity Enricher genera la migrazione ed ee-database la applica insieme agli aggiornamenti dei dati.\n\nIl plugin rispetta i permessi del tuo account e della tua organizzazione. Verifica i fatti importanti, le corrispondenze tra entità e le modifiche al database."
+          },
+          "nl": {
+            "subtitle": "AI Harness: databaseverrijking",
+            "description": "Entity Enricher is een AI-omgeving om verrijkingsworkflows en relationele databases te bouwen. Verrijk documenten, spreadsheets of bestaande databaserecords met informatie van het web en kennis van het model. Genereer een schema op basis van voorbeelden of pas het zelf aan. Elk veld legt een vraag en de vorm van het antwoord vast. Verrijk records afzonderlijk of in batches, valideer de uitvoer en bekijk ontbrekende waarden en mislukte stappen.\n\nGebruik het model van de verbonden agent, kies een platformmodel of laat het platform er een selecteren. Vergelijk kwaliteit, snelheid en kosten. Voeg antwoorden van meerdere modellen per veld samen. Bij onopgeloste verschillen kan een optionele LLM-beoordelaar het best onderbouwde antwoord kiezen. Semantische ID’s herkennen dezelfde entiteit in verschillende records.\n\nZet gepubliceerde schema’s om in genormaliseerde tabellen met sleutels en relaties in je eigen database. Compatibele workflows kunnen tabellen delen. De opensourceclient ee-database draait op je server of computer en houdt de databasegegevens voor toegang daar. Wanneer je een structuurwijziging beoordeelt en publiceert, genereert Entity Enricher de migratie. ee-database past die toe samen met de gegevensupdates.\n\nDe plugin gebruikt de toegangsrechten van je account en organisatie. Controleer belangrijke feiten, entiteitskoppelingen en databasewijzigingen."
+          },
+          "ja": {
+            "subtitle": "AI Harness：データベース拡充",
+            "description": "Entity Enricherは、データ拡充のワークフローとリレーショナルデータベースを構築するためのAIハーネスです。文書、スプレッドシート、既存データベースのレコードに、ウェブの情報やモデルの知識を加えられます。サンプルからスキーマを生成し、必要に応じて調整できます。各フィールドで質問と回答形式を定義し、単一のレコードまたはバッチを処理して、結果を検証し、欠損値や失敗した処理を確認できます。\n\n接続したエージェントのモデルを使うか、プラットフォーム上のモデルを選択するか、自動選択に任せられます。品質、速度、コストを比較し、複数のモデルの回答をフィールドごとに統合できます。意見が分かれた項目では、任意の判定用LLMが最も根拠のある回答を選びます。セマンティックIDにより、異なるレコードに現れる同じエンティティを識別できます。\n\n公開したスキーマから、管理下のリレーショナルデータベースにキーと関連を含む正規化テーブルを作成できます。互換性のあるワークフローはテーブルを共有できます。オープンソースのee-databaseはサーバーやPC上で動作し、データベースの認証情報をその端末に保持します。構造変更を確認して公開すると、Entity Enricherがマイグレーションを生成し、ee-databaseがデータ更新とともに適用します。\n\nプラグインにはアカウントと組織の権限が適用されます。重要な事実、エンティティの一致、データベースの変更内容は確認してください。"
+          },
+          "zh-CN": {
+            "subtitle": "AI Harness：数据库增强",
+            "description": "Entity Enricher 是一个用于构建数据增强工作流和关系数据库的 AI 工作台。以文档、电子表格或现有数据库记录为起点，结合网络信息和模型知识补充数据。可以从示例生成或自行调整模式。每个增强字段都定义一个问题和预期答案的格式。支持处理单条记录或批量记录、验证结果，并查看缺失值和失败步骤。\n\n使用已连接智能体的模型，从平台选择模型，或让平台自动选择。比较模型的质量、速度和成本，逐字段合并多个模型的回答。如仍有分歧，可选用大语言模型作为裁判，为未解决的字段选出依据最充分的答案。语义 ID 能识别不同记录中的同一实体。\n\n将已发布的模式转换为由你控制的关系数据库中的规范化表，包括键和关系。兼容的工作流可以共享实体表。开源客户端 ee-database 在你的服务器或电脑上运行，数据库凭据保存在该设备上。审核并发布影响数据库结构的更改后，Entity Enricher 会生成迁移，ee-database 会应用迁移并同步后续数据更新。\n\n插件遵循你的账户和组织权限。使用结果前，请核查重要事实、实体匹配和数据库更改。"
+          },
+          "ko": {
+            "subtitle": "AI Harness: 데이터베이스 보강",
+            "description": "Entity Enricher는 데이터 보강 워크플로와 관계형 데이터베이스를 구축하는 AI 도구입니다. 문서, 스프레드시트 또는 기존 데이터베이스의 레코드에 웹 정보와 모델의 지식을 더할 수 있습니다. 예시로 스키마를 만들거나 직접 수정하세요. 각 필드는 모델이 답할 질문과 답변 형식을 정의합니다. 한 건씩 또는 일괄로 보강하고 결과를 검증하며 누락된 값과 실패한 단계를 확인할 수 있습니다.\n\n연결된 에이전트의 모델을 사용하거나, 플랫폼의 모델을 직접 선택하거나, 자동 선택을 이용할 수 있습니다. 품질, 속도, 비용을 비교하고 여러 모델의 답변을 필드별로 통합하세요. 의견이 갈리는 필드는 선택적으로 LLM에 맡겨 근거가 가장 충분한 답변을 고를 수 있습니다. 시맨틱 ID로 여러 레코드에 등장하는 동일한 엔터티를 식별할 수 있습니다.\n\n게시된 스키마를 직접 관리하는 관계형 데이터베이스의 정규화된 테이블로 변환합니다. 호환되는 워크플로는 키와 관계를 설정한 엔터티 테이블을 공유할 수 있습니다. 오픈 소스 클라이언트 ee-database는 서버나 컴퓨터에서 실행되며 데이터베이스 접속 정보는 그 기기에 보관됩니다. 구조 변경을 검토하고 게시하면 Entity Enricher가 마이그레이션을 생성하고 ee-database가 데이터 업데이트와 함께 적용합니다.\n\n플러그인은 계정 및 조직의 권한을 따릅니다. 중요한 사실, 엔터티 일치 여부, 데이터베이스 변경 내용을 확인하세요."
+          },
+          "ar": {
+            "subtitle": "AI Harness: Database Enricher",
+            "description": "Entity Enricher بيئة ذكاء اصطناعي لبناء مسارات عمل لإثراء البيانات وإنشاء قواعد بيانات علائقية. ابدأ بالمستندات أو جداول البيانات أو سجلات قاعدة موجودة، وأثرها بمعلومات من الويب ومعرفة النموذج. أنشئ مخططًا من أمثلة أو عدّله بنفسك. يحدد كل حقل السؤال المطلوب من النموذج وصيغة الإجابة. يمكنك إثراء سجل واحد أو دفعة من السجلات، والتحقق من النتائج ومراجعة القيم المفقودة والخطوات التي تعذر إكمالها.\n\nاستخدم نموذج الوكيل المتصل، أو اختر نموذجًا من المنصة، أو دع المنصة تختار تلقائيًا. قارن بين النماذج من حيث الجودة والسرعة والتكلفة، وادمج إجاباتها حقلًا بحقل. عند استمرار الخلاف، يمكن الاستعانة بنموذج لغوي اختياري لاختيار الإجابة ذات السند الأقوى. تساعد المعرّفات الدلالية على تمييز الكيان نفسه عبر سجلات مختلفة.\n\nحوّل المخططات المنشورة إلى جداول مطبّعة بمفاتيح وعلاقات داخل قاعدة بيانات تديرها. يمكن لمسارات العمل المتوافقة مشاركة جداول الكيانات. يعمل العميل مفتوح المصدر ee-database على خادمك أو حاسوبك، وتبقى بيانات اعتماد القاعدة على ذلك الجهاز. عند مراجعة تغيير بنيوي ونشره، ينشئ Entity Enricher عملية ترحيل يطبقها ee-database إلى جانب تحديثات البيانات.\n\nتخضع الإضافة لأذونات حسابك ومؤسستك. راجع الحقائق المهمة ومطابقات الكيانات وتغييرات قاعدة البيانات قبل الاعتماد عليها."
+          },
+          "hi": {
+            "subtitle": "AI Harness: डेटाबेस संवर्धन",
+            "description": "Entity Enricher डेटा संवर्धन के वर्कफ़्लो और रिलेशनल डेटाबेस बनाने के लिए एक AI टूल है। दस्तावेज़ों, स्प्रेडशीट या मौजूदा डेटाबेस के रिकॉर्ड में वेब और मॉडल के ज्ञान से जानकारी जोड़ें। उदाहरणों से स्कीमा बनाएँ या उसे स्वयं बदलें। हर फ़ील्ड मॉडल के लिए एक सवाल और जवाब का स्वरूप तय करती है। एक रिकॉर्ड या पूरे बैच का संवर्धन करें, परिणामों की जाँच करें और छूटे हुए मान या विफल चरण देखें।\n\nकनेक्ट किए गए एजेंट का मॉडल इस्तेमाल करें, प्लेटफ़ॉर्म से मॉडल चुनें या स्वचालित चयन का उपयोग करें। गुणवत्ता, गति और लागत की तुलना करें और कई मॉडलों के जवाब हर फ़ील्ड के लिए मिलाएँ। असहमति होने पर वैकल्पिक LLM निर्णायक सबसे ठोस आधार वाला जवाब चुन सकता है। सिमैंटिक ID अलग-अलग रिकॉर्ड में एक ही इकाई की पहचान करती हैं।\n\nप्रकाशित स्कीमा को अपने नियंत्रण वाले रिलेशनल डेटाबेस में कुंजियों और संबंधों वाली सामान्यीकृत टेबल में बदलें। संगत वर्कफ़्लो एक ही टेबल साझा कर सकते हैं। ओपन सोर्स क्लाइंट ee-database आपके सर्वर या कंप्यूटर पर चलता है और डेटाबेस की लॉगिन जानकारी वहीं रहती है। संरचना में बदलाव की समीक्षा कर उसे प्रकाशित करने पर Entity Enricher माइग्रेशन बनाता है और ee-database उसे डेटा अपडेट के साथ लागू करता है।\n\nप्लगइन आपके खाते और संगठन की अनुमतियों का पालन करता है। ज़रूरी तथ्यों, इकाइयों के मिलान और डेटाबेस के बदलावों की जाँच करें।"
+          },
+          "ru": {
+            "subtitle": "AI Harness: обогащение БД",
+            "description": "Entity Enricher — среда ИИ для создания процессов обогащения данных и реляционных баз. Дополняйте документы, электронные таблицы или записи из существующей базы сведениями из интернета и знаниями модели. Создавайте схему по примерам или уточняйте её вручную. Каждое поле задаёт вопрос и формат ответа. Обогащайте отдельные записи или целые пакеты, проверяйте результаты и находите пропуски и сбои.\n\nИспользуйте модель подключённого агента, выберите модель на платформе или доверьте выбор автоматике. Сравнивайте качество, скорость и стоимость. Объединяйте ответы нескольких моделей по полям. При разногласиях дополнительная языковая модель может выбрать наиболее обоснованный ответ. Семантические идентификаторы помогают распознать одну и ту же сущность в разных записях.\n\nПреобразуйте опубликованные схемы в нормализованные таблицы с ключами и связями в реляционной базе под вашим управлением. Совместимые процессы могут использовать общие таблицы сущностей. Клиент ee-database с открытым исходным кодом работает на вашем сервере или компьютере, где хранятся учётные данные базы. После проверки и публикации структурных изменений Entity Enricher создаёт миграцию, а ee-database применяет её вместе с обновлениями данных.\n\nПлагин использует права вашей учётной записи и организации. Проверяйте важные факты, совпадения сущностей и изменения базы данных."
+          }
+        }
+      }
+    }
+  }
+}
