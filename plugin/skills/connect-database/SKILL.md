@@ -1,6 +1,6 @@
 ---
 name: connect-database
-description: Connect an Entity Enricher schema to the user's own PostgreSQL or SQL Server database, so that enriched entities arrive there as relational tables with keys and relationships. Use when the user wants the data in their database, asks for tables, a sync, a replica or an export to SQL, or asks how to install or pair the ee-database client.
+description: Connect an Entity Enricher schema to the user's own PostgreSQL or SQL Server database, so that enriched entities arrive there as relational tables with keys and relationships. Use when the user wants the data of an Entity Enricher schema in their database, asks for its tables, a sync or a replica, or asks how to install or pair the ee-database client.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an owner account on a plan that includes database sync, a saved schema, and a machine that reaches the target database to run the ee-database client.
 ---
 

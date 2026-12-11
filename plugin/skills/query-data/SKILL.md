@@ -1,6 +1,6 @@
 ---
 name: query-data
-description: Answer questions about the entities in the user's synced database and correct their values. Use when the user asks how many, which or what about their enriched data, wants a list, a filter or a count, asks to see the tables, or asks to change, add, delete or enrich again some entities.
+description: Answer questions about the entities in the database an Entity Enricher schema syncs to, and correct their values. Use when the user asks how many, which or what about the data Entity Enricher enriched, wants a list, a filter or a count of it, asks to see the tables of an Entity Enricher sync, or asks to change, add, delete or enrich again some of its entities.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected, a schema linked to a database, and an ee-database client (1.8.0 or later) running with queries enabled.
 ---
 

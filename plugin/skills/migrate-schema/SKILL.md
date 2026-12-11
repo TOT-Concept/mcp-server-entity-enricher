@@ -1,6 +1,6 @@
 ---
 name: migrate-schema
-description: Change an Entity Enricher schema that is already linked to a database and publish the change safely. Use when the user edits, renames, retypes or removes fields of a schema whose data syncs to their database, asks why a change has not reached the database, or asks to publish a schema.
+description: Change an Entity Enricher schema that is already linked to a database and publish the change safely. Use when the user edits, renames, retypes or removes fields of an Entity Enricher schema whose data syncs to their database, asks why such a change has not reached the database, or asks to publish an Entity Enricher schema.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role or above, and a schema linked to a database.
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: Find out what the user wants from Entity Enricher and take them to the right first step. Use when the user asks what Entity Enricher can do, how to start, what they can do with their documents or their data, or states a goal about structured data without naming a schema, an enrichment or a database.
+description: Explain what Entity Enricher can do and take the user to the right first step. Use when the user asks what Entity Enricher can do, how to start with it, or what it can do with their documents or their data.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected.
 ---
 
@@ -42,6 +42,7 @@ Most first requests come down to `create-schema` followed by `enrich`. Say the p
 - By default a job runs on your own model: no credits are spent. The user may ask for the platform's models instead, which are billed.
 - Some steps depend on the plan and on the role: a database sync and a benchmark need an owner on a plan that includes them. A refusal says which limit was met; relay it as it is.
 - A result that fits the schema is not thereby true. Say which sources a run really used.
+- A document or a record reaches Entity Enricher only when the user agrees to send it: the other skills ask before each upload.
 - Entity Enricher never connects to the user's database, and never needs its password.
 
 For a question about the product that neither the tools nor the guides answer, `ask_support` asks the product's support assistant. Each question counts against a daily quota.

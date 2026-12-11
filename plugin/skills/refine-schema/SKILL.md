@@ -1,6 +1,6 @@
 ---
 name: refine-schema
-description: Review and change an existing Entity Enricher schema, one property at a time. Use when the user asks to review, clean up or improve a schema, to add, rename, move, retype or remove a field, to make a field multilingual, required or supplied by the caller, to close a list of allowed values, or to turn repeated fields into an entity of their own.
+description: Review and change an existing Entity Enricher schema, one property at a time. Use when the user asks to review, clean up or improve an Entity Enricher schema, to add, rename, move, retype or remove one of its fields, to make a field multilingual, required or supplied by the caller, to close a list of allowed values, or to turn repeated fields into an entity of their own.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role or above.
 ---
 

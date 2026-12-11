@@ -1,6 +1,6 @@
 ---
 name: choose-model
-description: Compare models on the user's own task with an Entity Enricher benchmark and recommend one. Use when the user asks which model is best, cheapest or fastest for their enrichment, sample generation or schema generation, wants to compare models or providers, or asks why a model was picked automatically.
+description: Compare models on the user's own Entity Enricher task with a benchmark and recommend one. Use when the user asks which model is best, cheapest or fastest for an Entity Enricher enrichment, sample generation or schema generation, wants to compare models on one, or asks why Entity Enricher picked a model automatically.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an owner account on a plan that includes model benchmarks.
 ---
 

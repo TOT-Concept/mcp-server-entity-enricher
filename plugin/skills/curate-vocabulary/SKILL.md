@@ -1,6 +1,6 @@
 ---
 name: curate-vocabulary
-description: Review and curate an organization's semantic IDs, the vocabulary that lets Entity Enricher recognise the same thing under different spellings. Use when the user says two concepts are the same or were wrongly merged, asks to review duplicates, to add or import a list of terms, to rename or remove an alias, or to delete concepts.
+description: Review and curate an organization's Entity Enricher semantic IDs, the vocabulary that lets Entity Enricher recognise the same thing under different spellings. Use when the user says two Entity Enricher concepts are the same or were wrongly merged, asks to review their duplicates, to add or import a list of terms, to rename or remove an alias, or to delete concepts.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role, and the owner role to merge, to create concepts in bulk or to clear a whole type.
 ---
 

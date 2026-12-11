@@ -1,7 +1,7 @@
 {
   "name": "entity-enricher",
   "displayName": "Entity Enricher",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Turn documents and records into enriched, structured data and relational tables, on the model you are talking to or on the platform's.",
   "author": {
     "name": "TOT Concept SAS",

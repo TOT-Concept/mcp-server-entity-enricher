@@ -1,6 +1,6 @@
 ---
 name: create-schema
-description: Create an Entity Enricher schema from the user's documents, from their own records (JSON, CSV, a spreadsheet, a database export) or from a plain description of an entity type. Use when the user asks for a schema, a data model or a set of fields to extract or enrich data with, or hands over files or records and wants structured data out of them, even if they never say "schema".
+description: Create an Entity Enricher schema from the user's documents, from their own records (JSON, CSV, a spreadsheet, a database export) or from a plain description of an entity type. Use when the user asks Entity Enricher for a schema, a data model or the fields to extract, or has chosen Entity Enricher to turn their files or records into structured data. A request to structure a document that does not name Entity Enricher is not enough: ask whether the user wants Entity Enricher to process it before using this skill.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role or above.
 ---
 
@@ -20,6 +20,8 @@ You do not write the schema. Entity Enricher generates it in many small steps, e
 | Only an idea of the entity type | `generate_sample`, a review with the user, then `create_schema_from_sample` with `sample_record_id` |
 
 Records that come with supporting documents take both: the records as samples, the uploaded documents as `attachment_ids`.
+
+Uploading a file, or passing records, sends them to Entity Enricher, a hosted service. Do it only once the user has said they want Entity Enricher to process them: name the files or records, say that they will be sent to Entity Enricher, and wait for their yes. A request to make a schema from a document is not that yes unless it names Entity Enricher. Asked once, the yes covers the files named; a file added later is asked about again.
 
 ## 2. Obtain the user's decisions before starting
 
@@ -48,20 +50,13 @@ Present it in the user's language as a short list, not as the raw payload:
 - an entity with `linked: false`: no link reaches it from the root, so it stays out whatever the answer, unless the user names the link in a remark;
 - the other possible roots (`pause.root_candidates`) and each question of `pause.questions`, whose default is already applied.
 
-Answer with `answer_job_question(job_id, answers={...})`:
-
-| Key of `answers` | Value | Effect |
-|---|---|---|
-| `exclude` | `{"option_ids": [entity names]}` | Those entities stay out, with whatever only they reached |
-| `root` | `{"option_ids": [entity name]}` | Another entity becomes the root |
-| `remark` | `{"text": "..."}` | A change in the user's own words |
-| a question's id | `{"option_ids": [...]}` | That question's answer |
+Answer with `answer_job_question(job_id, answers={...})`: the user's exclusions, another root, a remark in their own words, or their answer to a question. The keys of `answers` are in `enricher://docs/documents`, § A schema from documents.
 
 No answers accepts the model as shown. A new root, a remark or an answer other than the default has the model read again, and the job pauses again: show the new model.
 
 The pause carries `expires_at`, ten minutes ahead: past it the run accepts the model as shown and carries on. A user who takes longer is normal. When they answer, read `get_job_status` first; if the run moved on or failed with `llm_request_timeout`, start it again and give their choice to the new pause. On your own model nothing was billed.
 
-After the pause, the requests you receive still list every entity, the excluded ones included. Answer them as asked and place each fact on the entity it describes: the platform drops the facts of an excluded entity, which is what keeps them off the entities kept. `enricher://docs/documents` describes the pause and the requests that follow it in full.
+After the pause, answer the requests that follow as `enricher://docs/documents` describes: they still list the excluded entities.
 
 On the platform's models the run does not pause and keeps every linked entity. Tell the user the review happens on the result instead.
 
@@ -87,7 +82,7 @@ A result too large to inline comes as `result_summary` with `result_omitted_char
 
 Changes the user asks for afterwards go through the property tools (`get_schema_part`, `update_schema_property`, `add_schema_property`, `move_schema_property`), not through a rewritten document.
 
-When the run fails, give the `error_code` and its message rather than a guess. `pdf_page_limit_exceeded` carries the plan's `limit` and the pages `requested`: say both and let the user choose which documents to keep, since a document is never truncated.
+When the run fails, give the `error_code` and its message rather than a guess. On `pdf_page_limit_exceeded`, let the user choose which documents to keep: a document is never truncated.
 
 ## Guides
 

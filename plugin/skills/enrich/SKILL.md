@@ -1,6 +1,6 @@
 ---
 name: enrich
-description: Enrich one entity or a list of entities against an Entity Enricher schema, from model knowledge, a web search or the user's documents, and report what was really obtained. Use when the user asks to enrich, complete, fill in or look up structured data for one record or many, to extract the fields of a schema from a PDF or another file, or to process a list or a spreadsheet of records.
+description: Enrich one entity or a list of entities against an Entity Enricher schema, from model knowledge, a web search or the user's documents, and report what was really obtained. Use when the user asks Entity Enricher to enrich, complete or fill in records, to extract a file into one of its schemas, or to process a list or a spreadsheet of records with one of its schemas.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected, and a saved schema.
 ---
 
@@ -26,7 +26,7 @@ Ask in one message, and only what the user has not already said.
 
 - **Web search.** `enable_web_search` has to be decided: left out, the tool starts nothing and answers `web_search_undecided`. One answer holds for the whole run.
 - **Languages.** `languages` lists the output languages. The first one is used for ordinary text; a property marked multilingual gets one value per language. Left out, the output is in English.
-- **Documents.** Upload each file with `upload_attachment` and pass the ids as `attachment_ids`. In a batch the documents apply to every entity: when each entity has its own document, enrich them one call at a time.
+- **Documents.** Uploading a file sends it to Entity Enricher, a hosted service: name the files, say so, and upload them only on the user's yes. Then upload each file with `upload_attachment` and pass the ids as `attachment_ids`. In a batch the documents apply to every entity: when each entity has its own document, enrich them one call at a time.
 - **Which model.** By default the run is yours: no credits, and every model call passes through this conversation. `use_platform_models=true` runs it on the organization's best-scoring model, billed. Several models whose answers are merged field by field run on the platform too: name them only when the user did. For a long list, state this trade-off and let the user choose.
 
 ## 3. Run
