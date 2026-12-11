@@ -1,6 +1,6 @@
 ---
 name: create-schema
-description: Create an Entity Enricher schema from the user's documents, from their own records (JSON, CSV, a spreadsheet, a database export) or from a plain description of an entity type. Use when the user asks Entity Enricher for a schema, a data model or the fields to extract, or has chosen Entity Enricher to turn their files or records into structured data. A request to structure a document that does not name Entity Enricher is not enough: ask whether the user wants Entity Enricher to process it before using this skill.
+description: Create an Entity Enricher schema from the user's documents, from their own records (JSON, CSV, a spreadsheet, a database export) or from a plain description of an entity type. Use when the user asks Entity Enricher for a schema, a data model or the fields to extract, or has chosen Entity Enricher to turn their files or records into structured data. A request to structure a document that does not name Entity Enricher is not enough, so ask whether the user wants Entity Enricher to process it before using this skill.
 compatibility: Requires the Entity Enricher MCP server (https://entityenricher.ai/api/mcp/) connected with an account that holds the editor role or above.
 ---
 
