@@ -60,6 +60,10 @@ Protocol details and edge cases — the opt-out onto platform models, the web-se
 concurrent requests, repair requests on enrichment, attachments, timeouts — are in the
 [delegated LLM calls](examples/recipes/llm-delegation.md) guide.
 
+[A complete run in GitHub Copilot CLI](eval/results.md) shows the mode end to end: from a
+scanned document to a schema, a database and its rows, with every model call answered by
+Copilot's own model.
+
 ## Install as a plugin
 
 The plugin bundles the server connection and the [skills](#skills) in one install. The
@@ -309,10 +313,19 @@ outcomes even when an output is present. Detailed recovery is in the enrichment 
 - [Public MCP documentation](https://entityenricher.ai/docs/integrations/mcp)
 - [REST API reference](https://entityenricher.ai/docs/api)
 - [Client configurations](examples/)
+- [Evaluation in GitHub Copilot CLI](eval/results.md)
 - [MCP Registry](https://registry.modelcontextprotocol.io) — `ai.entityenricher/enricher`; manifest: [server.json](server.json)
 
 ## About this repository
 
-This public repository contains documentation, client examples and agent skills. The server is embedded in
-the Entity Enricher backend and maintained in the private monorepo; this directory is synced
-as a git subtree. Licensed under the [MIT License](LICENSE).
+| Path | Contents |
+|---|---|
+| [`plugin/`](plugin/) | The plugin package: a manifest per client (Agent Plugins `plugin.json`, `.claude-plugin/`, `.cursor-plugin/`), the server connection (`mcp.json`, `.mcp.json`), the logos in `assets/`, and the [skills](#skills) |
+| [`.claude-plugin/`](.claude-plugin/), [`.cursor-plugin/`](.cursor-plugin/) | The marketplaces that list the plugin, read by Claude Code, Copilot CLI and Cursor |
+| [`server.json`](server.json) | The server's entry in the [MCP Registry](https://registry.modelcontextprotocol.io) |
+| [`examples/`](examples/) | Configurations to connect the server without the plugin, and the [guides](#guides-and-tool-descriptions) the server serves as resources |
+| [`eval/`](eval/) | A recorded run of the plugin in GitHub Copilot CLI |
+
+The server itself is embedded in the Entity Enricher backend and maintained in the private
+monorepo; this directory is synced from it as a git subtree, so changes are made there.
+Licensed under the [MIT License](LICENSE).
