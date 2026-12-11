@@ -12,9 +12,9 @@ When the schema is linked to a database, an edit changes a working copy. Enrichm
 
 ## 1. Read what the change touches
 
-`get_schema` gives the whole document, or an index when it is large. `get_schema_part(schema_id=..., path=...)` reads one fragment: no path for the index, `$defs.Type` for an entity type, `$enums.Name` for a list of allowed values, a dotted path such as `items[].name` for one property, where `[]` enters the items of a list.
+`get_schema` gives the whole document, or an index when it is large. `get_schema_part` reads one fragment: an entity type, a list of allowed values or one property, and the index when no path is given. Its description, and the `schema-reference` guide, give the path syntax.
 
-The fragment says what the user must know before agreeing: whether the type is used in several places, whether the property takes part in what identifies an entity, whether a database is linked. A property inside `$defs.Type` changes for every place that uses that type: name those places.
+The fragment says what the user must know before agreeing: whether the type is used in several places, whether the property takes part in what identifies an entity, whether a database is linked. A property of an entity type changes for every place that uses that type: name those places.
 
 ## 2. Agree on the changes
 
