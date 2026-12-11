@@ -16,11 +16,11 @@ A pending request expires, so a job is not the moment to ask the user something.
 
 ## 2. Answer the requests one at a time
 
-1. Call the start tool. It returns the job's status with `llm_requests`, or a `job_id` whose status `get_job_status` reads.
+1. Call the start tool. It returns the job's status with `llm_requests`, or a `job_id` whose status `get_job_status` reads. When the return carries `monitor_url`, give that link to the user before anything else: it is the live page of the job.
 2. Take the first entry of `llm_requests`. It is complete: `systemPrompt`, `messages`, `tools`, `toolChoice`, `maxTokens` and its `attachments`. The other entries are envelopes that only say what they are for; each comes back complete once the one before it is answered. `get_job_status(job_id, llm_request_id=...)` reads any of them whole.
 3. Run the request as a provider would: the system prompt and the whole conversation, with the listed tools. When `toolChoice.mode` is `required`, the answer is exactly one `tool_use` block for the listed tool, its `input` conforming to that tool's `inputSchema`. When it is `auto`, you may call the `submit_*` tools and finish with a text answer.
-4. Hand it back with `answer_llm_request(job_id=..., request_id=..., response=...)`. `response` is the completion in the MCP `CreateMessageResult` shape: `{"role": "assistant", "model": "<your model>", "stopReason": "toolUse", "content": [{"type": "tool_use", "id": "...", "name": "...", "input": {...}}]}`, or a single text block with `"stopReason": "endTurn"`.
-5. The call returns what comes next: another request, a pause on a question for the user, or the terminal result. Repeat until the status is terminal.
+4. Hand it back with `answer_llm_request`, in the form the request names under `answer_with`. `"result"` (one required tool): `answer_llm_request(job_id=..., request_id=..., result={...})`, `result` being the object that tool expects and nothing around it. `"response"` (several tools, or a text answer): `answer_llm_request(job_id=..., request_id=..., response=...)`, `response` being the completion in the MCP `CreateMessageResult` shape: `{"role": "assistant", "model": "<your model>", "stopReason": "toolUse", "content": [{"type": "tool_use", "id": "...", "name": "...", "input": {...}}]}`, or a single text block with `"stopReason": "endTurn"`.
+5. The call returns what comes next: another request, a pause on a question for the user, or the terminal result. Repeat until the status is terminal. A call of yours that fails loses nothing — the request waits until `expires_at` — so correct it and send it again rather than ending your turn. If you must stop, tell the user the job still waits for you, until what time, and that asking you to continue resumes it.
 
 A request that repeats the system prompt or the tool list of an earlier one carries `same_as` in their place, naming the request to reuse them from.
 

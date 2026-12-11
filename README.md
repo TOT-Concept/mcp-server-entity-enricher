@@ -50,8 +50,9 @@ the user named one.
    `sampling/createMessage` shape (system prompt, messages, tools, toolChoice) with a `purpose`
    naming the step and an `expires_at` deadline. Binary attachments are referenced as
    `enricher://attachments/{id}` resources, never inlined; extracted text is already in the messages.
-3. Run the request on your own model and hand the result back with `answer_llm_request`. The
-   platform validates it exactly as it validates a provider's answer; a rejected answer comes
+3. Run the request on your own model and hand the result back with `answer_llm_request`: the
+   output object alone (`result`) when the request lists one required tool, the full MCP result
+   (`response`) otherwise. The platform validates it exactly as it validates a provider's answer; a rejected answer comes
    back as the same conversation with the error in a failed tool result, to fix and answer again.
 4. Repeat until the job completes. Records are stamped with the model key `mcp::client` at
    zero cost; an unanswered request fails the job after fifteen minutes (`llm_request_timeout`).
