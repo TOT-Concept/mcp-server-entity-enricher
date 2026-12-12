@@ -58,6 +58,21 @@ In claude.ai and Cowork, add **Entity Enricher** from the plugin directory.
 | [`curate-vocabulary`](skills/curate-vocabulary/SKILL.md) | review duplicates and aliases among semantic IDs |
 | [`run-on-own-model`](skills/run-on-own-model/SKILL.md) | (used by the others) answer a job's model calls on Claude's own model |
 
+## What the tools can change
+
+Most tools read. Those that change something:
+
+- **Delete**: schemas, attachments, benchmark scenarios, database syncs and semantic IDs.
+- **Publish**: `publish_schema` makes a schema the version enrichment uses, and sends its
+  migration to the databases linked to it.
+- **Write to your database**: `confirm_entity_write` applies an update, insert or delete
+  that `preview_entity_write` has shown you first.
+- **Change access**: `assign_sync_host` moves a database sync to another machine and
+  revokes the previous machine's credential.
+- **Spend credits**: a job run on the platform's models is billed to the organization.
+
+No tool moves money or changes a user's role.
+
 ## Try it
 
 - *Build a competitor watch for Notion, Coda and Airtable (pricing, key features, funding, latest launches), run it on two models, and flag where they disagree.*
