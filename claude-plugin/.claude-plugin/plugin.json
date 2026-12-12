@@ -17,7 +17,7 @@
     "structured-data",
     "mcp"
   ],
-  "icon": "./assets/entity-enricher-logo.svg",
+  "icon": "./assets/entity-enricher-logo-dark.svg",
   "documentationUrl": "https://entityenricher.ai/docs/integrations/mcp",
   "supportUrl": "https://discord.gg/J6VMdmhvX",
   "privacyPolicyUrl": "https://entityenricher.ai/privacy",
