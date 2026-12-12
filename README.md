@@ -322,7 +322,7 @@ outcomes even when an output is present. Detailed recovery is in the enrichment 
 | Path | Contents |
 |---|---|
 | [`plugin/`](plugin/) | The plugin package for Copilot, Cursor and VS Code: the Agent Plugins manifest and server connection (`plugin.json`, `mcp.json`), Cursor's manifest (`.cursor-plugin/`), the logos in `assets/`, and the [skills](#skills) |
-| [`claude-plugin/`](claude-plugin/) | The plugin package for Claude: its manifest (`.claude-plugin/`), server connection (`.mcp.json`) and README, with a copy of the logos and skills of `plugin/`. It is separate because the Claude directory refuses the schema and server addresses the Agent Plugins files must carry |
+| [`claude-plugin/`](claude-plugin/) | The plugin package for Claude: its manifest (`.claude-plugin/`), server connection (`.mcp.json`), icon and README, with a copy of the skills of `plugin/`. It is separate because the Claude directory refuses the schema and server addresses the Agent Plugins files must carry |
 | [`openai-plugin/`](openai-plugin/) | The package submitted to OpenAI (ChatGPT, Codex) as a ZIP, with the logos and skills of `plugin/`: its server connection carries the OAuth block OpenAI requires, which the other clients refuse |
 | [`.claude-plugin/`](.claude-plugin/), [`.github/plugin/`](.github/plugin/), [`.cursor-plugin/`](.cursor-plugin/) | The marketplaces that list the plugin: Claude Code's lists `claude-plugin/`; Copilot CLI's (read before Claude's) and Cursor's list `plugin/` |
 | [`server.json`](server.json) | The server's entry in the [MCP Registry](https://registry.modelcontextprotocol.io) |
