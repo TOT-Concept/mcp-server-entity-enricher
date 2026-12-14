@@ -25,6 +25,8 @@ The job pauses once on the model it read, after the entities and their links and
 - `pause.relationships`: the links, as `{source, name, target, many}`.
 - `pause.root_candidates`: the other entities one record could be about, most plausible first.
 - `pause.questions`: the choices that would change the entities, each default already applied.
+- `pause.remarks`: the changes already asked in this run, oldest first; the reading of the links and of the facts applies them too.
+- `pause.final`: true on the last proposal the run can make (the fourth). Only `exclude` is still applied: a root, a remark or another answer cannot have the model proposed again, so offer the user the selection alone.
 
 Answer with `answer_job_question(job_id, answers={...})`:
 
@@ -42,6 +44,8 @@ On your own model, the requests that follow the pause still list every entity in
 In the result, each fact and each link carries `provenance` (where the documents state it, the document named by its file name; a link several documents state names each of them), and `coverage` lists what the documents hold and the schema does not: `excluded` (the entities left out, each with its `sources` and its `reason`: `user`, `unlinked` or `cascade`), and `left_out` (layout, boilerplate). The facts of an excluded entity are in no property. An entity listed under `excluded` may be one the model shown at the pause did not hold: the reading of the facts names a kind of thing the first reading missed, and that entity joins the schema when the documents link it to one the root reaches, and is listed as `unlinked` or `cascade` otherwise. `added` lists the entities the schema holds although the pause did not show them: the reading of the facts declared them and a link reaches them, so nobody reviewed them. Relay to the user the entities under `added`, and those excluded as `unlinked` or `cascade`. Semantic IDs, when requested, go on the root and on shared entities only, decided per type: a type shared at one property carries one wherever it is used. A property that leads back to its own type is always shared; when it may hold facts of one record only, `suggestions` says to give it a separate type.
 
 The same reading applies to the user's own records: `create_schema_from_sample` builds a business model from `entity_samples` by default, and mirrors their structure with `keep_structure=true`.
+
+With neither documents nor records, `create_schema_from_description` builds the same model from a description of the subject (`description`): the entities and their links are proposed from the model's own knowledge, and the job pauses on them in the same way. `pause.sources` is then empty and no entity cites a source; the answers are the same, and a `remark` is how the user adds, merges, splits or renames an entity until the model suits them. Nothing is read, so the result carries no `provenance` and `coverage.left_out` is empty. It is one of two ways to start from a description — the other is `generate_sample`, whose samples the user corrects before `create_schema_from_sample` mirrors them (`enricher://docs/schema-from-sample`). Ask the user which they prefer: choosing the entities, or correcting example data.
 
 ## Sample modes
 

@@ -17,7 +17,9 @@ You do not write the schema. Entity Enricher generates it in many small steps, e
 | Documents: PDF, image, office file, text | `upload_attachment` for each file, then `create_schema_from_documents` |
 | Their own records as JSON | `create_schema_from_sample` with `entity_samples`: 1 to 20 instances of one entity type |
 | A table: CSV, spreadsheet, export | `create_schema_from_sample` with `samples_csv`: the first row is the header |
-| Only an idea of the entity type | `generate_sample`, a review with the user, then `create_schema_from_sample` with `sample_record_id` |
+| Only a description of the subject | The user chooses between two ways. `create_schema_from_description`: the entities are proposed and the user chooses the ones the schema holds. Or `generate_sample`, a review of the samples with the user, then `create_schema_from_sample` with `sample_record_id` |
+
+From a description, ask the user which way they want unless they said it: choosing the entities of the model (step 4), or correcting example data first (step 5). The first suits a subject made of several linked things; the second suits a user who thinks in terms of one record and its fields, or who wants the samples grounded with a web search.
 
 Records that come with supporting documents take both: the records as samples, the uploaded documents as `attachment_ids`.
 
@@ -27,10 +29,11 @@ Uploading a file, or passing records, sends them to Entity Enricher, a hosted se
 
 Ask in one message, and only what the user has not already said. Everything else has a sound default.
 
-- **What the schema covers** (documents). The scope, the level of detail and, with several files, whether they are several records of one kind or parts of one record. It goes in `instructions`. From records there is no such parameter: the user's wishes go in the answer to the pause of step 4. From a description, it is the `request` of `generate_sample`.
+- **What the schema covers** (documents). The scope, the level of detail and, with several files, whether they are several records of one kind or parts of one record. It goes in `instructions`. From records there is no such parameter: the user's wishes go in the answer to the pause of step 4. From a description, it is the `description` of `create_schema_from_description`, or the `request` of `generate_sample`.
 - **Which structure** (records). Left to its default, the generation reads the records for what they mean and builds the schema on that model, whatever their layout. That suits an export or a spreadsheet, whose shape is an accident of where it came from. `keep_structure=true` mirrors the records field for field instead, which is what the user needs when another system expects exactly this shape. Ask when you cannot tell.
 - **Semantic IDs.** `generate_semantic_ids=true` lets the same real-world thing be recognised across records that spell it differently. It needs an embedding model set on the organization and adds a cost to every enrichment. Propose it when the data holds things several records point at and no stable machine identifier names them; enable it only with the user's agreement.
-- **Web search** (description). `generate_sample` called without `enable_web_search` starts nothing and answers `web_search_undecided`: ask the user whether the samples should be grounded with a search, then call again with `true` or `false`.
+- **Multilingual fields.** Left to its default, the generation marks the text whose value changes with the language (descriptions, labels each language has its own word for), and an enrichment asked for several languages returns those fields once per language. `detect_multilingual=false` generates a schema in which every text field holds one value. Pass it when the user says their data is in one language or that they want no translated field; do not ask otherwise.
+- **Web search** (description, through samples). `generate_sample` called without `enable_web_search` starts nothing and answers `web_search_undecided`: ask the user whether the samples should be grounded with a search, then call again with `true` or `false`.
 
 ## 3. Run the generation on your own model
 
@@ -40,19 +43,19 @@ A request that names a file you uploaded is answered from your own copy of that 
 
 ## 4. Stop on the model the generation read
 
-A generation from documents, or from records read for their meaning, pauses once: after the entities and their links are read, before any fact is. An entity corrected or left out at this point costs two calls at most; in the finished schema it means moving or deleting properties by hand. So show the model to the user and wait for their answer.
+A generation from documents, from records read for their meaning, or from a description through `create_schema_from_description`, pauses once: after the entities and their links are read, before any fact is. An entity corrected or left out at this point costs two calls at most; in the finished schema it means moving or deleting properties by hand. So show the model to the user and wait for their answer.
 
 Present it in the user's language as a short list, not as the raw payload:
 
 - each entity of `pause.entities` with its definition, naming the root and the associations (an association links a record to a thing and holds what is true of that thing in this record only);
 - the links of `pause.relationships`;
-- an entity read in only some of the documents (`sources`, against `pause.sources`);
+- an entity read in only some of the documents (`sources`, against `pause.sources`; both are empty from a description);
 - an entity with `linked: false`: no link reaches it from the root, so it stays out whatever the answer, unless the user names the link in a remark;
 - the other possible roots (`pause.root_candidates`) and each question of `pause.questions`, whose default is already applied.
 
 Answer with `answer_job_question(job_id, answers={...})`: the user's exclusions, another root, a remark in their own words, or their answer to a question. The keys of `answers` are in the `documents` guide, § A schema from documents.
 
-No answers accepts the model as shown. A new root, a remark or an answer other than the default has the model read again, and the job pauses again: show the new model.
+No answers accepts the model as shown. A new root, a remark or an answer other than the default has the model read again, and the job pauses again: show the new model. When `pause.final` is true the run can make no other proposal: offer the exclusions alone. `pause.remarks` lists the changes already asked.
 
 The pause carries `expires_at`, ten minutes ahead: past it the run accepts the model as shown and carries on. A user who takes longer is normal. When they answer, read `get_job_status` first; if the run moved on or failed with `llm_request_timeout`, start it again and give their choice to the new pause. On your own model nothing was billed.
 
@@ -60,7 +63,7 @@ After the pause, answer the requests that follow as the `documents` guide descri
 
 On the platform's models the run does not pause and keeps every linked entity. Tell the user the review happens on the result instead.
 
-## 5. From a description: review the samples first
+## 5. From a description, through samples: review them first
 
 Three varied instances (`sample_count=3`) are a good start: the same related object appearing under different parents shows which facts belong to the relationship. When the job pauses on questions, relay them to the user and answer with `answer_job_question`.
 
