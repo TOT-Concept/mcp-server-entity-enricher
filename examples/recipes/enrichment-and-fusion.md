@@ -27,8 +27,8 @@ Schema compliance and agreement between models are not proof of factual truth or
 ## Recover a failed model
 
 1. Read `list_records(job_id=...)` and inspect the failed model's record with `get_record`.
-2. If that record has failed expertise domains, call `retry_expertises` on **that record**, using its `entity_input_data` and `saved_schema_id`. Poll the job, then read the record again. Retrying updates the existing record; records are not universally immutable.
-3. If the failed leg persisted no record, retry only that model (or an agreed substitute) with `enrich_entity(database_sync=false)`, then `merge_records` with the surviving and recovered record IDs. Calling `retry_expertises` on the successful sibling returns `no_failed_expertises`.
+2. If that record has failed expertise domains, call `retry_expertises` on **that record**, using its `entity_input_data` and `saved_schema_id`. The retry reads the documents the record was enriched from and answers in the record's languages: supply neither. Poll the job, then read the record again. Retrying updates the existing record; records are not universally immutable.
+3. If the failed leg persisted no record, retry only that model (or an agreed substitute) with `enrich_entity(database_sync=false)`, then `merge_records` with the surviving and recovered record IDs. A merge takes one record per model: two records produced by the same model are refused with `duplicate_model`. Calling `retry_expertises` on the successful sibling returns `no_failed_expertises`.
 4. Retry a transient failure on the same model; consider a substitute for a reproducible schema/capability failure. Report the actual source models if a substitution changes them. An explicit-model compatibility failure in an asynchronous start may justify one retry with `auto`; do not cycle blindly through models.
 
 A manual merge can enter the entity layer even when the original multi-model job failed its all-models gate. Disabling sync on the recovery leg avoids an intermediate write before the merge. If keeping only a surviving unfused result instead, state that the failed multi-model run did not write it to the linked database.

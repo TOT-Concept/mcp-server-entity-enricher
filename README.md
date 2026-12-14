@@ -228,7 +228,7 @@ The list, one line per skill with the request it answers, is in the
 | Enrichment & fusion | `start_batch_enrichment` | Start billed asynchronous enrichment of an entity list against exactly one of schema_id or target_schema. |
 | Enrichment & fusion | `enrich_entity` | Enrich one entity against exactly one of schema_id or target_schema, returning structured output, record_id, costs and any database outcome. |
 | Enrichment & fusion | `retry_expertises` | Retry only an existing record's failed expertise domains, then update its output and attempt the run's fusion/synchronization. |
-| Enrichment & fusion | `merge_records` | Fuse two or more records of the same entity into a new arbitration record. |
+| Enrichment & fusion | `merge_records` | Fuse two or more records of the same entity, one per model, into a new arbitration record; two records produced by the same model are refused (duplicate_model). |
 | Job control | `get_job_status` | Read a job's status, progress and compact terminal summary with persisted record IDs. |
 | Job control | `cancel_job` | Request cancellation of a pending, running or paused LLM job. |
 | Job control | `answer_job_question` | Resume a paused job with answers to the questions returned under pause. |
@@ -243,7 +243,6 @@ The list, one line per skill with the request it answers, is in the
 | Benchmarks | `create_benchmark_scenario` | Create a reusable benchmark with a mandatory scoring judge. |
 | Benchmarks | `update_benchmark_scenario` | Edit a benchmark's test definition or scoring configuration. |
 | Benchmarks | `set_benchmark_reference` | Save the gold reference for an enrichment or schema-generation benchmark. |
-| Benchmarks | `revert_benchmark_reference_updates` | Undo automatic edits a scoring pass made to a scenario's reference. |
 | Benchmarks | `delete_benchmark_scenario` | Delete a benchmark scenario and its stored results. |
 | Benchmarks | `run_benchmark` | Start billed asynchronous execution and scoring of a benchmark. |
 | Attachments | `upload_attachment` | Upload base64 file bytes as reusable source material; returns id and requires_capability. |
@@ -255,7 +254,7 @@ The list, one line per skill with the request it answers, is in the
 | Database Sync | `classify_database_model` | Start a billed analysis proposing database keys, SQL types, indexes and relationship ownership on a linked schema. |
 | Database Sync | `delete_database_sync` | Delete a database registration and its queued deltas, stopping its feed. |
 | Database Sync | `get_database_setup_instructions` | Return non-secret install, browser-confirmed pairing and run instructions for an ee-database sync client. |
-| Database Sync | `fetch_database_deltas` | Read the next ordered window of SQL deltas and canonical payloads for a database sync. |
+| Database Sync | `fetch_database_deltas` | Read the next ordered window of SQL deltas for a database sync. |
 | Database Sync | `ack_database_deltas` | Acknowledge every delta through up_to_id after successful application, releasing its lease. |
 | Database Sync | `sync_records_to_database` | Validate and inject stored or supplied enrichment output into the entity layer and linked syncs. |
 | Semantic IDs | `list_semantic_concepts` | Browse organization concepts with aliases, usage counts and type/model facets. |
@@ -268,13 +267,14 @@ The list, one line per skill with the request it answers, is in the
 | Semantic IDs | `delete_semantic_concepts` | Delete concepts selected by ids, concept_types or unused_only. |
 | Semantic IDs | `migrate_semantic_embeddings` | Inspect or migrate the organization's concept embedding space. |
 | Product support | `ask_support` | Ask Entity Enricher's product-support assistant a question about the application itself: how a feature, a tool or a setting works, what an error_code, a limit, a status or a… |
+| Product support | `confirm_support_action` | Give the user's decision on a change the product-support assistant proposed. |
 | Product support | `get_support_conversation` | Read one of your support threads with every turn: your questions (role user), the assistant's answers (assistant) and the support team's follow-ups (admin, with author_name). |
 | Product support | `list_support_conversations` | Your support threads, newest activity first, with message_count and unread_for_user (a support team follow-up you have not read). |
 | Other | `describe_database` | List the objects of the database a database sync writes to — tables, views, indexes, constraints, sequences, functions, procedures, triggers, types, extensions — with the columns… |
 | Other | `run_database_query` | Run SQL on the database a database sync writes to, through its ee-database client, READ-ONLY: every statement runs in a transaction the client always rolls back (PostgreSQL… |
 | Other | `query_entities` | Read the entities a database sync holds, in the schema's terms rather than the tables': `SELECT <Type> [(path, …)] [WHERE …] [ORDER BY path [DESC]] [LIMIT n] [OFFSET n]`, where a… |
 | Other | `ask_database` | Translate a plain-language question about a database sync's entities into SQL with schema paths (the language of query_entities). |
-| Other | `preview_entity_write` | Preview an UPDATE, INSERT, DELETE or ENRICH in SQL with schema paths on a database sync's entities — nothing is written. |
+| Other | `preview_entity_write` | Preview an UPDATE, INSERT or DELETE in SQL with schema paths on a database sync's entities — nothing is written. |
 | Other | `confirm_entity_write` | Apply a write previewed with preview_entity_write. |
 <!-- TOOL_TABLE_END -->
 

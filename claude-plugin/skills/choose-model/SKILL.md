@@ -44,7 +44,7 @@ An organization runs one benchmark at a time. A launch made while another runs i
 
 Before recommending, look at the tags of each row: a result marked `stale` or `stale_score` was obtained before the scenario or its reference changed, and no longer compares with the others.
 
-A scoring pass may correct the reference itself, when a model's answer proved it wrong. Those corrections are logged with the scenario; tell the user when some were made, and `revert_benchmark_reference_updates` undoes them.
+A scoring pass may correct the reference itself, when a model's answer proved it wrong. Those corrections are logged with the scenario; tell the user when some were made, so they can correct by hand, with `set_benchmark_reference`, the ones they reject (a later scoring pass may apply the same correction again).
 
 ## 6. Recommend and report
 
