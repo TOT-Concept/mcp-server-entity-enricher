@@ -36,7 +36,9 @@ The flags a user most often means:
 
 Read `applied_repairs` in each answer: the server corrects combinations it does not accept and says so. A refusal that protects an identity is not an obstacle to work around. A property that an identity is composed from cannot be removed or moved out of reach; tell the user, and when the identity itself must change, the schema is to be generated again.
 
-`update_schema` replaces the whole document. Keep it for what the property tools do not reach, the lists of allowed values among them, and read `ignored_keywords` afterwards: a keyword the schema format does not know is dropped, not refused.
+`patch_schema` changes what the property tools do not reach, the lists of allowed values among them: send only the part that changes, nested as `get_schema` shows it, with a list given whole and a null to remove a key. Read `changes` in the answer: it names what the stored document gained, lost or had replaced, and a patch that changes nothing is refused. Read `ignored_keywords` too: a keyword the schema format does not know is dropped, not refused.
+
+`update_schema` replaces the whole document. Keep it for a document rewritten from end to end.
 
 ## 4. Use the review aids when the user asks for a review
 
