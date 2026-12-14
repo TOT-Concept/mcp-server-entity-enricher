@@ -1,6 +1,6 @@
 # Evaluation in GitHub Copilot CLI
 
-This page records a run of the plugin in GitHub Copilot CLI, from a scanned document to rows in the user's own PostgreSQL database. Every model call of the run is answered by Copilot's own model: the platform calls no model and spends no credits.
+This page records a run of the plugin in GitHub Copilot CLI, from a scanned document to rows in the user's own PostgreSQL database. Every model call of the run is answered by Copilot's own model: the platform calls no model.
 
 ## What was run
 

@@ -37,7 +37,7 @@ Ask in one message, and only what the user has not already said. Everything else
 
 ## 3. Run the generation on your own model
 
-Leave `model` and `use_platform_models` alone unless the user asks for the platform's models. The job then runs on your model: it comes back with `llm_requests`, and you answer each one with `answer_llm_request` until the status is terminal, as the `run-on-own-model` skill describes. No credits are spent.
+Leave `model` and `use_platform_models` alone unless the user asks for the platform's models. The job then runs on your model: it comes back with `llm_requests`, and you answer each one with `answer_llm_request` until the status is terminal, as the `run-on-own-model` skill describes. Only the plan's own-model commission is billed.
 
 A request that names a file you uploaded is answered from your own copy of that file. A PDF is therefore no reason to move the run to the platform. `use_platform_models=true` runs the job on the organization's best-scoring model for the task, and it is billed.
 

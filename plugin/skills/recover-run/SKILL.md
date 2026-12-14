@@ -20,7 +20,7 @@ Go down the table and stop at the first line that matches.
 
 | What you find | Case | Recover with | Ask the user |
 |---|---|---|---|
-| A run refused for credits or for a limit of the plan | Not a failure of the run | Nothing: do not retry | Relay the balance, or the limit and what was requested |
+| A run refused for credits or for a limit of the plan | Not a failure of the run | Nothing: do not retry | Relay the balance, or the limit and what was requested; when a prompt limit carries `complete_profile_url`, give the user that link: completing the organization's contact details there resets the quotas, once |
 | A run on your own model that failed with `llm_request_timeout` | A request went unanswered | Start the job again and answer its requests without interruption (`run-on-own-model`) | Nothing: nothing was billed |
 | A batch entity skipped as `classification_mismatch` | The entity is not of the schema's type | `enrich_entity` on each entity the user confirms | Which skipped entities are what the schema describes |
 | A record with `failed_expertises`, or marked `partial` | Some domains of one model failed | `retry_expertises` on that record | Web search, as for the first run |

@@ -39,7 +39,7 @@ Most first requests come down to `create-schema` followed by `enrich`. Say the p
 
 ## 4. Say what it costs and what it does not promise
 
-- By default a job runs on your own model: no credits are spent. The user may ask for the platform's models instead, which are billed.
+- By default a job runs on your own model: only the plan's own-model commission is billed. The user may ask for the platform's models instead, billed at the platform price.
 - Some steps depend on the plan and on the role: a database sync and a benchmark need an owner on a plan that includes them. A refusal says which limit was met; relay it as it is.
 - A result that fits the schema is not thereby true. Say which sources a run really used.
 - A document or a record reaches Entity Enricher only when the user agrees to send it: the other skills ask before each upload.

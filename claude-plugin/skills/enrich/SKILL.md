@@ -27,7 +27,7 @@ Ask in one message, and only what the user has not already said.
 - **Web search.** `enable_web_search` has to be decided: left out, the tool starts nothing and answers `web_search_undecided`. One answer holds for the whole run.
 - **Languages.** `languages` lists the output languages. The first one is used for ordinary text; a property marked multilingual gets one value per language. Left out, the output is in English.
 - **Documents.** Uploading a file sends it to Entity Enricher, a hosted service: name the files, say so, and upload them only on the user's yes. Then upload each file with `upload_attachment` and pass the ids as `attachment_ids`. In a batch the documents apply to every entity: when each entity has its own document, enrich them one call at a time.
-- **Which model.** By default the run is yours: no credits, and every model call passes through this conversation. `use_platform_models=true` runs it on the organization's best-scoring model, billed. Several models whose answers are merged field by field run on the platform too: name them only when the user did. For a long list, state this trade-off and let the user choose.
+- **Which model.** By default the run is yours: only the plan's own-model commission is billed, and every model call passes through this conversation. `use_platform_models=true` runs it on the organization's best-scoring model, billed at the platform price. Several models whose answers are merged field by field run on the platform too: name them only when the user did. For a long list, state this trade-off and let the user choose.
 
 ## 3. Run
 

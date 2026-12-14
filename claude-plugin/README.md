@@ -69,8 +69,9 @@ In claude.ai and Cowork, add **Entity Enricher** from the plugin directory.
 
 By default every job runs on the model you are talking to: Entity Enricher builds the
 prompts, checks each answer against the schema, saves the results and syncs your
-database, and spends no credits. Ask for the platform's models instead and the job runs
-on the organization's best-scoring model for the task, billed in credits. Some steps
+database; only the plan's commission on your own model's calls is billed in credits. Ask for
+the platform's models instead and the job runs on the organization's best-scoring model for
+the task, billed in credits at the platform price. Some steps
 depend on your plan and role: a database sync and a benchmark need an owner on a plan
 that includes them.
 

@@ -17,7 +17,7 @@ A hosted [Model Context Protocol](https://modelcontextprotocol.io) server for
 
 From an MCP-compatible client you can:
 
-- Run any job on your client's own model, the default: no platform model call, no credits (`use_platform_models=true` opts out).
+- Run any job on your client's own model, the default: no platform model call, only the plan's own-model commission is billed (`use_platform_models=true` opts out).
 - Design reusable schemas from sample data or documents and edit properties directly.
 - Enrich single entities or lists, with multilingual fields and multiple models.
 - Fuse results and recover failed expertise domains without repeating successful work.
@@ -36,12 +36,17 @@ there. Managed hosts can provision automatically; manual pairing is also support
 ## Run jobs on your own model
 
 By default every start tool runs its job on your own model: the job makes no platform model
-call and spends no credits — the model behind your MCP client answers every model call of the
+call — the model behind your MCP client answers every model call of the
 job, and the platform keeps building the prompts, enforcing the output schema, validating and
 normalizing each answer, saving the records and syncing the databases. `use_platform_models=true`
 runs the job on the platform's billed models instead, on the organization's benchmark-best model
 for the task (the result's `model_selection` says which and why); name a platform model only when
 the user named one.
+
+A call answered on your model is billed like a call on the organization's own provider keys:
+only the plan's commission, on the platform's own token count of the request and the answer,
+priced at a reference model. Plans with prompt quotas count these calls with the own-key calls,
+apart from the platform's, at a multiple of the plan's limits (three by default).
 
 1. Start the job with no explicit model (omitted or `auto`), deciding `enable_web_search` where
    the tool takes it (omitted returns `web_search_undecided`: ask the user first). It pauses as
@@ -54,8 +59,7 @@ the user named one.
    output object alone (`result`) when the request lists one required tool, the full MCP result
    (`response`) otherwise. The platform validates it exactly as it validates a provider's answer; a rejected answer comes
    back as the same conversation with the error in a failed tool result, to fix and answer again.
-4. Repeat until the job completes. Records are stamped with the model key `mcp::client` at
-   zero cost; an unanswered request fails the job after fifteen minutes (`llm_request_timeout`).
+4. Repeat until the job completes. Records are stamped with the model key `mcp::client`; an unanswered request fails the job after fifteen minutes (`llm_request_timeout`).
 
 Protocol details and edge cases — the opt-out onto platform models, the web-search decision,
 concurrent requests, repair requests on enrichment, attachments, timeouts — are in the

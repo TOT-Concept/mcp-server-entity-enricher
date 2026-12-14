@@ -6,7 +6,7 @@ compatibility: Requires the Entity Enricher MCP server connected.
 
 # Run a job on your own model
 
-Every Entity Enricher job is a sequence of model calls: one per step of a schema generation, one or more per entity of an enrichment. By default none of them reaches a model of the platform. The job parks each call as a pending request, you run it on your own model and hand the completion back, and the platform validates it exactly as it validates a provider's answer. No credits are spent, and the records are stamped with the model key `mcp::client`.
+Every Entity Enricher job is a sequence of model calls: one per step of a schema generation, one or more per entity of an enrichment. By default none of them reaches a model of the platform. The job parks each call as a pending request, you run it on your own model and hand the completion back, and the platform validates it exactly as it validates a provider's answer. Only the plan's commission is billed, on the platform's own token count of each call, and the records are stamped with the model key `mcp::client`.
 
 For these calls you stand where a model provider stands. Each request already holds its prompt, its conversation and the shape of the expected answer: produce that completion, and nothing else.
 
@@ -43,7 +43,7 @@ A job started with `enable_web_search=true` marks each request `web_search_reque
 
 ## 6. Report how the job ran
 
-Tell the user the job ran on your model and spent no credits, and name the sources you searched when you did. Then report the result as the skill of the task describes.
+Tell the user the job ran on your model, billed at the plan's own-model commission only, and name the sources you searched when you did. Then report the result as the skill of the task describes.
 
 A pause on a question is answered with `answer_job_question`, never while requests are pending: it then answers `llm_request_pending`. `cancel_job` abandons the job and fails its pending requests.
 
