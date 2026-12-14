@@ -19,7 +19,7 @@ You do not write the schema. Entity Enricher generates it in many small steps, e
 | A table: CSV, spreadsheet, export | `create_schema_from_sample` with `samples_csv`: the first row is the header |
 | Only a description of the subject | The user chooses between two ways. `create_schema_from_description`: the entities are proposed and the user chooses the ones the schema holds. Or `generate_sample`, a review of the samples with the user, then `create_schema_from_sample` with `sample_record_id` |
 
-From a description, ask the user which way they want unless they said it: choosing the entities of the model (step 4), or correcting example data first (step 5). The first suits a subject made of several linked things; the second suits a user who thinks in terms of one record and its fields, or who wants the samples grounded with a web search.
+From a description, ask the user which way they want unless they said it: choosing the entities of the model (step 4), or correcting example data first (step 5). The first suits a subject made of several linked things; the second suits a user who thinks in terms of one record and its fields. Both can search the web.
 
 Records that come with supporting documents take both: the records as samples, the uploaded documents as `attachment_ids`.
 
@@ -34,6 +34,7 @@ Ask in one message, and only what the user has not already said. Everything else
 - **Semantic IDs.** `generate_semantic_ids=true` lets the same real-world thing be recognised across records that spell it differently. It needs an embedding model set on the organization and adds a cost to every enrichment. Propose it when the data holds things several records point at and no stable machine identifier names them; enable it only with the user's agreement.
 - **Multilingual fields.** Left to its default, the generation marks the text whose value changes with the language (descriptions, labels each language has its own word for), and an enrichment asked for several languages returns those fields once per language. `detect_multilingual=false` generates a schema in which every text field holds one value. Pass it when the user says their data is in one language or that they want no translated field; do not ask otherwise.
 - **Web search** (description, through samples). `generate_sample` called without `enable_web_search` starts nothing and answers `web_search_undecided`: ask the user whether the samples should be grounded with a search, then call again with `true` or `false`.
+- **Web search** (description, through the entities). `create_schema_from_description` with `enable_web_search=true` reads the entities and their facts from what the web publishes about the subject, and each entity at the pause lists the `pages` it was read in: show them with the entities. Propose it for a subject that public registries or data standards describe; it defaults to `false`. On `create_schema_from_documents` it only completes the closed vocabularies; the entities stay those of the documents.
 
 ## 3. Run the generation on your own model
 
