@@ -56,6 +56,8 @@ Present it in the user's language as a short list, not as the raw payload:
 
 Answer with `answer_job_question(job_id, answers={...})`: the user's exclusions, another root, a remark in their own words, or their answer to a question. The keys of `answers` are in the `documents` guide, § A schema from documents.
 
+The job's page (`job_url`, which you gave the user at the start) shows the same model on a diagram, and the user may answer there instead. Read `get_job_status` before answering: a model already answered in the page is no longer paused, and the job goes on without you.
+
 No answers accepts the model as shown. A new root, a remark or an answer other than the default has the model read again, and the job pauses again: show the new model. When `pause.final` is true the run can make no other proposal: offer the exclusions alone. `pause.remarks` lists the changes already asked.
 
 The pause carries `expires_at`, ten minutes ahead: past it the run accepts the model as shown and carries on. A user who takes longer is normal. When they answer, read `get_job_status` first; if the run moved on or failed with `llm_request_timeout`, start it again and give their choice to the new pause. On your own model nothing was billed.
