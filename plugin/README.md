@@ -15,8 +15,8 @@ answer for each unresolved field. Use semantic IDs to recognize the same entity 
 records.
 
 Turn published schemas into normalized tables with keys and relationships in a
-PostgreSQL or SQL Server database you control. Link several compatible workflows to the
-same database so they can share entity tables. The open-source
+PostgreSQL or SQL Server database you control. Link schemas that have an
+entity in common so they feed the same tables of one database. The open-source
 [ee-database](https://github.com/TOT-Concept/ee-database) client runs on your server or
 laptop and keeps the database credentials on that machine. When you publish a schema
 change that affects the database structure, Entity Enricher generates the migration and

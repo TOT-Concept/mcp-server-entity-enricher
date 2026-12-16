@@ -23,6 +23,8 @@ Two defaults lock once the tables exist: `pk_strategy` (`surrogate`: generated i
 
 ## 2. Register the schema
 
+When the user already has a database sync that holds some of the same entities, the new schema joins it rather than getting a database of its own: `link_schemas` links it to a schema of that sync, by the root or shared entity they have in common. Run it with `validate_only=true` first, show the user every difference it asks to settle, and send their choices. Then go to step 3. Otherwise:
+
 `create_database_sync(schema_id=..., name=..., dialect=...)` links the schema, not yet published, and starts a classification: a job that proposes, for the database, the keys, the SQL types, the indexes and, for each relationship, whether its target is shared. It runs on your own model by default; answer its requests, found under `classification_job_id`, as the `run-on-own-model` skill describes.
 
 Read the answer before going on:

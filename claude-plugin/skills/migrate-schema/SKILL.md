@@ -24,8 +24,9 @@ A change of wording, a description for instance, is not a change of structure: i
 `publish_schema(schema_id=..., validate_only=true)` publishes nothing and returns:
 
 - the difference between the two versions;
-- the blockers, which nothing can confirm away. Two are common: a relationship with no `shared` verdict yet, and another schema linked to the same database that disagrees on a shared table;
+- the blockers, which nothing can confirm away. The common one is a relationship with no `shared` verdict yet;
 - the warnings;
+- `linked_schemas`, the schemas linked to this one whose published version changes too, for what they have in common;
 - `migration_sql`, the exact statements for each database, and `unserved`, what a SQL Server database will not create.
 
 ## 3. Obtain the user's approval
