@@ -145,7 +145,7 @@ credential travels directly to the polling CLI:
 
 ```bash
 curl -fsSL https://entityenricher.ai/install-eedatabase.sh | sh
-ee-database pair --server https://entityenricher.ai
+ee-database pair
 ee-database run --dsn "postgres://me:secret@localhost:5432/catalogue" --create-missing
 ```
 
